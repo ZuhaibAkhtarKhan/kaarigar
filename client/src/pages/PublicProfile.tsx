@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router';
-import { MapPin, ShieldCheck, Wrench } from 'lucide-react';
+import { Link, useNavigate, useParams } from 'react-router';
+import { ArrowLeft, MapPin, ShieldCheck, Wrench } from 'lucide-react';
 import { api } from '../lib/api';
-import { useCategory, useT, useText3 } from '../lib/app';
+import { useApp, useCategory, useT, useText3 } from '../lib/app';
 import type { PublicPro, Review } from '../lib/types';
 import { timeAgo } from '../lib/util';
 import { Avatar, Button, Card, DemoDataBadge, LangSwitch, SectionTitle, Spinner, Stars } from '../components/ui';
@@ -13,6 +13,9 @@ export default function PublicProfile() {
   const t = useT();
   const text3 = useText3();
   const cat = useCategory();
+  const { me } = useApp();
+  const nav = useNavigate();
+  const back = () => (window.history.length > 1 ? nav(-1) : nav('/'));
   const [data, setData] = useState<{ pro: PublicPro; reviews: Review[] } | null>(null);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => { api<{ pro: PublicPro; reviews: Review[] }>(`/public/pros/${id}`).then(setData).catch((e) => setError(e.message)); }, [id]);
@@ -25,8 +28,10 @@ export default function PublicProfile() {
     <div className="mx-auto min-h-full max-w-[440px] bg-paper pb-10">
       <div className="rounded-b-[36px] bg-ink px-5 pb-8 pt-5 text-white">
         <div className="flex items-center justify-between">
-          <span className="flex items-center gap-2 font-extrabold"><span className="grid h-8 w-8 place-items-center rounded-xl bg-brand"><Wrench className="h-4 w-4" /></span>Kaarigar</span>
-          <div className="rounded-full bg-white/90"><LangSwitch compact /></div>
+          {me
+            ? <button onClick={back} className="flex items-center gap-1 text-sm font-bold text-white/80"><ArrowLeft className="h-4 w-4 rtl:rotate-180" />{t('Back', 'Wapis', 'واپس')}</button>
+            : <span className="flex items-center gap-2 font-extrabold"><span className="grid h-8 w-8 place-items-center rounded-xl bg-brand"><Wrench className="h-4 w-4" /></span>Kaarigar</span>}
+          {!me && <div className="rounded-full bg-white/90"><LangSwitch compact /></div>}
         </div>
         <div className="mt-6 flex items-center gap-4">
           <Avatar name={pro.name} size={72} />
@@ -49,8 +54,9 @@ export default function PublicProfile() {
           {pro.bio && <p dir="auto" className="mt-3 text-start text-sm text-ink-2">{pro.bio}</p>}
           {pro.cnicVerified && <p className="mt-3 flex items-center gap-1.5 text-sm font-bold text-sky"><ShieldCheck className="h-4 w-4" />{t('CNIC verified by Kaarigar', 'Kaarigar ne CNIC verify kiya', 'کاریگر نے شناختی کارڈ کی تصدیق کی')}</p>}
         </Card>
-        <Link to="/login"><Button className="mt-4 w-full" size="lg">{t('Book a job on Kaarigar', 'Kaarigar par kaam book karein', 'کاریگر پر کام بک کریں')}</Button></Link>
+        {!me && <Link to="/login"><Button className="mt-4 w-full" size="lg">{t('Book a job on Kaarigar', 'Kaarigar par kaam book karein', 'کاریگر پر کام بک کریں')}</Button></Link>}
         <SectionTitle><Stars value={pro.rating} /> {t('What customers say', 'Customers kya kehte hain', 'گاہک کیا کہتے ہیں')}</SectionTitle>
+        {reviews.length === 0 && <Card className="text-center text-sm text-muted">{t('No reviews yet', 'Abhi koi review nahi', 'ابھی کوئی ریویو نہیں')}</Card>}
         <div className="space-y-2">
           {reviews.map((r, i) => (
             <Card key={i} className="py-3">

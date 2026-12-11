@@ -92,6 +92,10 @@ The address picker asks in the order people think about it: province/territory, 
 
 [services/pricing.ts](../server/src/services/pricing.ts) starts from researched price bands per task ([catalog.ts](../server/src/catalog.ts), sources in RESEARCH.md). As completed jobs build up, it blends in the 25th–75th percentile of what customers actually paid for that task, reaching full weight at 20 jobs. Customers see the band before choosing a price. Handymen see each request tagged *below market*, *fair* or *above market*.
 
+## Videos that play on every phone
+
+Phones record in different formats: iPhones HEVC in MOV, Chrome VP9 or H.264 in MP4, Firefox VP8 in WebM, and no phone plays all of them. After an upload, [services/playable.ts](../server/src/services/playable.ts) asks ffmpeg (installed in the Docker image) what the file holds. H.264 video with AAC sound in MP4 already plays everywhere and is left alone. H.264 in another container is copied into MP4 without re-encoding. Anything else is converted to H.264/AAC, at most 1280 px on the long side. This runs in the background, one video at a time, so the customer never waits for it. `/files/<original>` serves the copy once it exists; until then, or if ffmpeg is missing or fails, it serves the original. The original stays in S3 for Gemini. `VIDEO_CONVERT=0` turns this off.
+
 ## Understanding the request
 
 With `GEMINI_API_KEY` set, [services/ai.ts](../server/src/services/ai.ts) sends the customer's description and, if they added one, the job photo and video to Google Gemini. A photo or video alone is enough ("this is a ceiling fan → electrician, fan repair"), and Gemini listens to the video's sound, so a customer can simply film the leak and say "sink ke neeche se paani aa raha hai". Videos up to about 14 MB are sent whole (Gemini takes 20 MB per request); for bigger ones Gemini gets the still frame the phone took. The JSON schema allows only the catalog's trades, and the server discards any trade or task that isn't in the catalog anyway. Gemini also writes a short title in English, Urdu and Roman Urdu and judges urgency.

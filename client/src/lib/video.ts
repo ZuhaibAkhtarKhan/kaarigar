@@ -5,6 +5,7 @@ export const MAX_VIDEO_SECONDS = 60;
 /** Recording formats in order of preference. MP4 (H.264) plays on every phone; WebM is the fallback. */
 const RECORD_TYPES = [
   'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+  'video/mp4;codecs=avc1.42E01E,opus',
   'video/mp4',
   'video/webm;codecs=vp8,opus',
   'video/webm',

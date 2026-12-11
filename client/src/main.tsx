@@ -15,6 +15,7 @@ import ProJobPage from './pages/pro/JobPage';
 import Earnings from './pages/pro/Earnings';
 import Profile from './pages/Profile';
 import PublicProfile from './pages/PublicProfile';
+import CustomerProfile from './pages/CustomerProfile';
 import Verify from './pages/pro/Verify';
 import Admin from './pages/Admin';
 
@@ -67,6 +68,7 @@ function AppRoutes() {
           <Route path="/pro/jobs/:id" element={<ProShell nav={false}><ProJobPage /></ProShell>} />
           <Route path="/pro/earnings" element={<ProShell><Earnings /></ProShell>} />
           <Route path="/pro/verify" element={<ProShell nav={false}><Verify /></ProShell>} />
+          <Route path="/customers/:id" element={<ProShell nav={false}><CustomerProfile /></ProShell>} />
           <Route path="/me" element={<ProShell><Profile /></ProShell>} />
           {me.isAdmin && <Route path="/admin" element={<ProShell><Admin /></ProShell>} />}
           <Route path="*" element={<Navigate to="/pro" replace />} />

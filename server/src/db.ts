@@ -162,6 +162,13 @@ CREATE TABLE IF NOT EXISTS dev_codes (
   code TEXT NOT NULL,
   expires_at INTEGER NOT NULL
 );
+
+-- A job video as uploaded, and its H.264/AAC MP4 copy that every phone can play.
+CREATE TABLE IF NOT EXISTS video_copies (
+  original TEXT PRIMARY KEY,
+  playable TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);
 `);
 
 // Columns added after the first release: add them to databases made before.

@@ -111,7 +111,7 @@ Without Gemini, the first CNIC check downloads the English OCR model (about 10 M
 
 ```bash
 curl https://$HOST/api/health
-# {"ok":true,"storage":"s3","phoneAuth":"firebase","ai":"gemini","aiModel":null}
+# {"ok":true,"storage":"s3","videoCopies":true,"phoneAuth":"open","ai":"gemini","aiModel":null}
 sudo docker logs kaarigar
 ```
 

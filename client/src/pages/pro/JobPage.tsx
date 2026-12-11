@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 import { ArrowLeft, CheckCircle2, MapPin, MessageCircle, Navigation, Phone, PlusCircle } from 'lucide-react';
 import { post } from '../../lib/api';
 import { useApp, useCategory, useResource, useT, useText3 } from '../../lib/app';
 import type { JobCard, JobDetail } from '../../lib/types';
 import { ding, rs, timingLabel, whatsappLink } from '../../lib/util';
-import { Avatar, Button, Card, PriceStepper, SectionTitle, Sheet, Spinner, StarPicker, Stars, StatusPill, VerdictPill } from '../../components/ui';
+import { AvatarLink, Button, Card, PriceStepper, SectionTitle, Sheet, Spinner, StarPicker, Stars, StatusPill, VerdictPill } from '../../components/ui';
 import { Chat, JobMap, PhotoPicker, Progress, SpeakButton, Timeline, directionsLink } from '../../components/job';
 import { JobVideo } from '../../components/video';
 import { CounterSheet } from './Feed';
@@ -79,7 +79,7 @@ export default function ProJobPage() {
               {job.description && <p dir="auto" className="mt-3 text-start text-sm">{job.description}</p>}
               {job.photoUrl && <img src={job.photoUrl} alt="" className="mt-3 h-44 w-full rounded-2xl object-cover" />}
               {job.videoUrl && <div className="mt-3"><JobVideo src={job.videoUrl} poster={job.videoPosterUrl} /></div>}
-              <p className="mt-3 text-xs text-muted">{job.customer.name} · <Stars value={job.customer.rating} size={11} /> · {job.distanceKm != null && <span className="num">{job.distanceKm} km</span>}</p>
+              <p className="mt-3 text-xs text-muted"><Link to={`/customers/${job.customer.id}`} className="font-bold text-ink underline decoration-dotted underline-offset-2">{job.customer.name}</Link> · <Stars value={job.customer.rating} size={11} /> · {job.distanceKm != null && <span className="num">{job.distanceKm} km</span>}</p>
               <p className="mt-1 text-[11px] text-muted">{t('Exact address and phone are shared once you are hired.', 'Pura pata aur number hire hone ke baad milega.', 'پورا پتہ اور نمبر ہائر ہونے کے بعد ملے گا۔')}</p>
             </Card>
             <JobMap lat={job.lat} lng={job.lng} me={meLoc} />
@@ -112,9 +112,9 @@ export default function ProJobPage() {
             <Card><Progress status={job.status} /></Card>
             <Card>
               <div className="flex items-center gap-3">
-                <Avatar name={job.customer.name} />
+                <AvatarLink to={`/customers/${job.customer.id}`} name={job.customer.name} />
                 <div className="min-w-0 flex-1">
-                  <p className="font-extrabold">{job.customer.name}</p>
+                  <Link to={`/customers/${job.customer.id}`} className="font-extrabold underline decoration-dotted underline-offset-2">{job.customer.name}</Link>
                   <p dir="auto" className="flex items-start gap-1 text-start text-xs text-muted"><MapPin className="mt-0.5 h-3 w-3 shrink-0" />{[job.address, job.locality, job.city].filter(Boolean).join(', ')}</p>
                   {job.landmark && <p dir="auto" className="text-start text-xs text-muted">{t('Landmark', 'Nishani', 'نشانی')}: {job.landmark}</p>}
                 </div>

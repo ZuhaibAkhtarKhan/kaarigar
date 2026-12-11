@@ -16,10 +16,10 @@ Kaarigar works like inDrive, adapted for home repairs:
 | For the customer | For the handyman (the micro-business) |
 |---|---|
 | Sign in with their **mobile number** | Sign in with their number, then **verify their CNIC** before they see any job: **photograph the card and the form fills itself** |
-| Describe the job by typing, **speaking** (Urdu, Roman Urdu or English), **taking a photo or recording a short video**; Google Gemini fills in the trade and task | **Leads** pushed to the phone, filtered by skill and travel radius, with a ring and vibration |
+| Describe the job by typing, **speaking** (Urdu, Roman Urdu or English), **taking a photo or recording a short video**; Google Gemini fills in the trade and task | **Leads** pushed to the phone, filtered by skill and travel radius, with a ring and vibration; the customer's video **plays right in the request card**, and a tap on the customer shows **their rating, reviews and cancellations** |
 | A **Pakistan-wide address**: province → district → city/tehsil → mohalla, house, landmark → a map pin dragged to the exact gate | **Accept** with one tap or **counter-offer** (+100 / +200 / +500) |
 | See a **fair-price band** before naming a price | **Read-aloud** job cards and Urdu UI for handymen who read slowly |
-| Live offers with rating, jobs done, **verified CNIC badge**, distance and arrival time | Big one-step-at-a-time buttons: on my way → arrived → start work → done |
+| Live offers with rating, jobs done, **verified CNIC badge**, distance and arrival time; tap a handyman to see **their profile and reviews** | Big one-step-at-a-time buttons: on my way → arrived → start work → done |
 | **Extra costs need the customer's approval** in the app, with a photo | **Earnings book**: today, week, unpaid jobs, win rate |
 | Call or WhatsApp the handyman once hired; the house address is shared only then | **Digital visiting card**: a public profile with reviews, shared on WhatsApp |
 
@@ -111,6 +111,7 @@ server/src/
   services/locations.ts      Pakistan's provinces, districts, cities/tehsils
   services/geocode.ts        place name → map position (OpenStreetMap Nominatim)
   services/storage.ts        S3 or local photos and videos (video type checked from its bytes)
+  services/playable.ts       ffmpeg makes an H.264/AAC MP4 copy of each video so every phone can play it
   data/pk-locations.json     7 provinces/territories, 177 districts, 696 cities/tehsils
   views.ts                   what each role may see (privacy rules)
   catalog.ts                 trades, tasks, price bands, keywords

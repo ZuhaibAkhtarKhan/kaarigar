@@ -1,6 +1,6 @@
 import { useEffect, type ButtonHTMLAttributes, type ReactNode } from 'react';
-import { NavLink } from 'react-router';
-import { BadgeCheck, Loader2, Minus, Plus, Star, X } from 'lucide-react';
+import { Link, NavLink } from 'react-router';
+import { BadgeCheck, ChevronRight, Loader2, Minus, Plus, Star, X } from 'lucide-react';
 import { useApp, useT } from '../lib/app';
 import type { JobStatus, Lang, Verdict } from '../lib/types';
 import { rs, statusLabel, statusTone, verdictLabel, verdictTone } from '../lib/util';
@@ -210,13 +210,23 @@ export function Shell({ children, nav, header }: { children: ReactNode; nav?: { 
   );
 }
 
-export function ProLine({ name, verified }: { name: string; verified?: boolean }) {
-  return (
-    <span className="flex min-w-0 items-center gap-1.5">
+/** A handyman's name; with `to`, a link to their profile (rating and reviews). */
+export function ProLine({ name, verified, to }: { name: string; verified?: boolean; to?: string }) {
+  const inner = (
+    <>
       <span className="truncate font-extrabold">{name}</span>
       {verified && <VerifiedBadge />}
-    </span>
+      {to && <ChevronRight className="h-4 w-4 shrink-0 text-muted rtl:rotate-180" />}
+    </>
   );
+  return to
+    ? <Link to={to} className="flex min-w-0 items-center gap-1.5">{inner}</Link>
+    : <span className="flex min-w-0 items-center gap-1.5">{inner}</span>;
+}
+
+/** A person's avatar that opens their profile. */
+export function AvatarLink({ to, ...props }: { to: string; name: string; size?: number; tone?: 'brand' | 'dark' }) {
+  return <Link to={to} className="shrink-0"><Avatar {...props} /></Link>;
 }
 
 export const SectionTitle = ({ children, action }: { children: ReactNode; action?: ReactNode }) => (

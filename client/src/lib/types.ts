@@ -112,6 +112,12 @@ export interface Stats {
 }
 export interface Review { stars: number; comment: string; tags: string[]; at: number; by: string }
 
+/** What a handyman sees about a customer: never the address. */
+export interface CustomerProfile {
+  id: string; name: string; area: string | null; rating: number; ratingCount: number;
+  jobsPosted: number; jobsDone: number; cancelledAfterHire: number; memberSince: number;
+}
+
 export interface ParsedJob {
   category: string; taskKey: string | null; title: Text3; urgency: 'now' | 'today' | 'flexible';
   confidence: number; source: 'gemini' | 'rules'; fair: FairPrice; taskName: Text3 | null;

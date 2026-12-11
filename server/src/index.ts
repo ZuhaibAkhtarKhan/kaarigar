@@ -8,6 +8,7 @@ import { api } from './routes/api.ts';
 import { HttpError } from './errors.ts';
 import { initRealtime } from './realtime.ts';
 import { resolveFile } from './services/storage.ts';
+import { playableKey, videoCopiesOn } from './services/playable.ts';
 import { expireStaleJobs } from './services/jobs.ts';
 import { resumeOcr } from './services/verification.ts';
 
@@ -19,7 +20,8 @@ app.use('/api', api);
 
 app.get('/files/*key', async (req, res) => {
   const key = (req.params as { key: string[] }).key.join('/');
-  const target = await resolveFile(key);
+  // A video's H.264 copy, once made, is served in place of the original.
+  const target = await resolveFile(playableKey(key) ?? key);
   if (!target) throw new HttpError(404, 'File not found');
   if ('redirect' in target) res.redirect(target.redirect);
   else res.sendFile(target.file, { maxAge: '7d' });
@@ -70,5 +72,6 @@ server.listen(config.port, () => {
   console.log(`Kaarigar running on http://localhost:${config.port}`);
   console.log(`  Phone sign-in: ${config.firebaseEnabled ? `Firebase (${config.firebase.projectId})` : config.devLogin ? 'DEV_LOGIN (codes printed here; not for real users)' : config.openLogin ? 'OPEN - any number signs in without a code (set FIREBASE_* for SMS)' : 'NOT CONFIGURED - set FIREBASE_* (see .env.example)'}`);
   console.log(`  Images: ${config.aws.s3Bucket ? `Amazon S3 (${config.aws.s3Bucket})` : 'local disk (set S3_BUCKET for Amazon S3)'}`);
+  void videoCopiesOn().then((on) => console.log(`  Videos: ${on ? 'an H.264 MP4 copy of each upload, playable on every phone (ffmpeg)' : 'served as uploaded (no ffmpeg found)'}`));
   console.log(`  CNIC reviewers: ${config.adminPhones.length ? config.adminPhones.length + ' number(s) in ADMIN_PHONES' : 'none - set ADMIN_PHONES'}`);
 });

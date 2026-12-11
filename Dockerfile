@@ -9,6 +9,8 @@ COPY . .
 RUN npm run build
 
 FROM node:26-slim
+# ffmpeg makes an H.264 copy of each job video so it plays on every phone (server/src/services/playable.ts).
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 ENV NODE_ENV=production PORT=8080 DATA_DIR=/data
 COPY package.json package-lock.json ./

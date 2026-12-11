@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { ArrowRight, Clock, IdCard, MapPin, Navigation, Power } from 'lucide-react';
 import { api, post } from '../../lib/api';
 import { useApp, useCategory, useResource, useT, useText3 } from '../../lib/app';
@@ -7,7 +7,7 @@ import type { Feed, JobCard, Me, Stats } from '../../lib/types';
 import { ding, rs, round50, timeAgo, timingLabel } from '../../lib/util';
 import { Button, Card, Empty, PriceStepper, Sheet, Spinner, Stars, VerdictPill } from '../../components/ui';
 import { SpeakButton } from '../../components/job';
-import { MediaThumb } from '../../components/video';
+import { JobVideo } from '../../components/video';
 
 export default function ProFeed() {
   const t = useT();
@@ -183,7 +183,13 @@ function RequestCard({ job, onCounter, reload, busyJob }: { job: JobCard; onCoun
         <SpeakButton text={readAloud} />
       </div>
       {job.description && <p dir="auto" className="mt-2 line-clamp-2 text-start text-sm text-ink-2">{job.description}</p>}
-      <MediaThumb photo={job.photoUrl} video={job.videoUrl} poster={job.videoPosterUrl} />
+      {job.videoUrl
+        ? <div className="mt-2"><JobVideo src={job.videoUrl} poster={job.videoPosterUrl} className="h-48" /></div>
+        : job.photoUrl && (
+          <button onClick={() => nav(`/pro/jobs/${job.id}`)} className="mt-2 block w-full">
+            <img src={job.photoUrl} alt="" className="h-32 w-full rounded-2xl object-cover" />
+          </button>
+        )}
       <div className="mt-3 flex items-center justify-between">
         <div>
           <p className="num text-2xl font-extrabold">{rs(job.offerPrice)}</p>
@@ -193,7 +199,9 @@ function RequestCard({ job, onCounter, reload, busyJob }: { job: JobCard; onCoun
           </div>
         </div>
         <div className="text-end text-xs text-muted">
-          <p>{job.customer.name.split(' ')[0]} <Stars value={job.customer.rating} size={11} /></p>
+          <Link to={`/customers/${job.customer.id}`} className="block">
+            <span className="font-bold text-ink underline decoration-dotted underline-offset-2">{job.customer.name.split(' ')[0]}</span> <Stars value={job.customer.rating} size={11} />
+          </Link>
           <p>{timeAgo(job.createdAt, t)}</p>
         </div>
       </div>

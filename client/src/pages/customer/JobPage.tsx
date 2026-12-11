@@ -5,7 +5,7 @@ import { post } from '../../lib/api';
 import { useApp, useCategory, useResource, useT, useText3 } from '../../lib/app';
 import type { JobDetail, Offer } from '../../lib/types';
 import { ding, minutesLeft, rs, round50, timingLabel, whatsappLink } from '../../lib/util';
-import { Avatar, Button, Card, ProLine, SectionTitle, Sheet, Spinner, StarPicker, Stars, StatusPill } from '../../components/ui';
+import { AvatarLink, Button, Card, ProLine, SectionTitle, Sheet, Spinner, StarPicker, Stars, StatusPill } from '../../components/ui';
 import { Chat, JobMap, Progress, Timeline } from '../../components/job';
 import { JobVideo } from '../../components/video';
 import { Row } from './NewJob';
@@ -138,9 +138,9 @@ export default function CustomerJobPage() {
         {hire && (
           <>
             <div className="flex items-center gap-3 rounded-2xl bg-card p-3">
-              <Avatar name={hire.pro.name} />
+              <AvatarLink to={`/u/${hire.pro.id}`} name={hire.pro.name} />
               <div className="min-w-0 flex-1">
-                <ProLine name={hire.pro.name} verified={hire.pro.cnicVerified} />
+                <ProLine name={hire.pro.name} verified={hire.pro.cnicVerified} to={`/u/${hire.pro.id}`} />
                 <p className="text-xs text-muted"><Stars value={hire.pro.rating} size={12} /> · {hire.pro.jobsDone} {t('jobs', 'jobs', 'کام')}</p>
               </div>
               <p className="num text-xl font-extrabold">{rs(hire.price)}</p>
@@ -214,9 +214,9 @@ function OpenState({ job, busy, onHire, act }: { job: JobDetail; busy: boolean; 
         {offers.map((o) => (
           <Card key={o.id} className="animate-slide-up">
             <div className="flex items-start gap-3">
-              <Avatar name={o.pro.name} tone="dark" />
+              <AvatarLink to={`/u/${o.pro.id}`} name={o.pro.name} tone="dark" />
               <div className="min-w-0 flex-1">
-                <ProLine name={o.pro.name} verified={o.pro.cnicVerified} />
+                <ProLine name={o.pro.name} verified={o.pro.cnicVerified} to={`/u/${o.pro.id}`} />
                 <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted">
                   <Stars value={o.pro.rating} size={12} />
                   <span>({o.pro.ratingCount})</span>
@@ -253,9 +253,9 @@ function ProCard({ job }: { job: JobDetail }) {
   return (
     <Card>
       <div className="flex items-center gap-3">
-        <Avatar name={pro.name} tone="dark" size={52} />
+        <AvatarLink to={`/u/${pro.id}`} name={pro.name} tone="dark" size={52} />
         <div className="min-w-0 flex-1">
-          <ProLine name={pro.name} verified={pro.cnicVerified} />
+          <ProLine name={pro.name} verified={pro.cnicVerified} to={`/u/${pro.id}`} />
           <p className="text-xs text-muted"><Stars value={pro.rating} size={12} /> ({pro.ratingCount}) · {pro.jobsDone} {t('jobs', 'jobs', 'کام')}</p>
           {pro.cnicVerified && <p className="mt-0.5 flex items-center gap-1 text-[11px] font-bold text-sky"><ShieldCheck className="h-3.5 w-3.5" />{t('CNIC verified', 'CNIC verified', 'شناختی کارڈ تصدیق شدہ')}</p>}
         </div>

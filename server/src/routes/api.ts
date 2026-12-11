@@ -1,4 +1,6 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
+import path from 'node:path';
 import { Router, type NextFunction, type Request, type Response } from 'express';
 import multer from 'multer';
 import { z } from 'zod';
@@ -14,8 +16,9 @@ import { distanceKm } from '../geo.ts';
 import { parseJobText, type JobMedia } from '../services/ai.ts';
 import { fairPrice } from '../services/pricing.ts';
 import {
-  ALLOWED_IMAGE_TYPES, CONTENT_TYPE, readImage, saveImage, saveVideo, sniffVideo, storedSize, usingS3,
+  ALLOWED_IMAGE_TYPES, CONTENT_TYPE, readImage, resolveFile, saveImage, saveVideo, sniffVideo, storedSize, usingS3,
 } from '../services/storage.ts';
+import { makePlayable, videoCopiesOn } from '../services/playable.ts';
 import { geminiEnabled, geminiStatus } from '../services/gemini.ts';
 import { readCardFront } from '../services/cardReader.ts';
 import * as jobs from '../services/jobs.ts';
@@ -49,11 +52,12 @@ function overLimit(log: Map<string, number[]>, userId: string, max: number) {
 
 // ---------------- Public ----------------
 
-api.get('/health', (_req, res) => {
+api.get('/health', async (_req, res) => {
   const ai = geminiStatus();
   res.json({
     ok: true,
     storage: usingS3() ? 's3' : 'local',
+    videoCopies: await videoCopiesOn(),
     phoneAuth: config.firebaseEnabled ? 'firebase' : config.devLogin ? 'dev' : config.openLogin ? 'open' : 'off',
     ai: ai.enabled ? 'gemini' : 'off',
     aiModel: ai.model,
@@ -95,16 +99,18 @@ api.get('/catalog', (_req, res) => {
   });
 });
 
+/** The latest reviews someone received, with the reviewer's first name only. */
+function reviewsAbout(userId: string) {
+  return all<{ stars: number; comment: string; tags: string; created_at: number; name: string }>(
+    `SELECT r.stars, r.comment, r.tags, r.created_at, u.name FROM reviews r JOIN users u ON u.id = r.from_user
+     WHERE r.to_user = ? ORDER BY r.created_at DESC LIMIT 20`, [userId],
+  ).map((r) => ({ stars: r.stars, comment: r.comment, tags: JSON.parse(r.tags) as string[], at: r.created_at, by: r.name.split(' ')[0] }));
+}
+
 api.get('/public/pros/:id', (req, res) => {
   const pro = publicPro(req.params.id);
   if (!pro) throw notFound('Profile not found');
-  const reviews = all<{ stars: number; comment: string; tags: string; created_at: number; name: string }>(
-    `SELECT r.stars, r.comment, r.tags, r.created_at, u.name FROM reviews r JOIN users u ON u.id = r.from_user
-     WHERE r.to_user = ? ORDER BY r.created_at DESC LIMIT 20`, [pro.id]);
-  res.json({
-    pro,
-    reviews: reviews.map((r) => ({ stars: r.stars, comment: r.comment, tags: JSON.parse(r.tags), at: r.created_at, by: r.name.split(' ')[0] })),
-  });
+  res.json({ pro, reviews: reviewsAbout(pro.id) });
 });
 
 // ---------------- Auth ----------------
@@ -191,6 +197,24 @@ api.post('/auth/register', (req, res) => {
 
 // Everything below needs a logged-in user.
 api.use(requireAuth);
+
+/** A customer's record as handymen see it: rating, reviews, how many jobs they posted and finished. Never the address. */
+api.get('/customers/:id', (req, res) => {
+  const u = get<UserRow>("SELECT * FROM users WHERE id = ? AND role = 'customer'", [req.params.id]);
+  if (!u) throw notFound('Profile not found');
+  const n = get<{ posted: number; done: number; cancelled: number }>(
+    `SELECT COUNT(*) AS posted,
+            COALESCE(SUM(CASE WHEN status IN ('completed', 'paid') THEN 1 ELSE 0 END), 0) AS done,
+            COALESCE(SUM(CASE WHEN status = 'cancelled' AND cancelled_by = 'customer' AND pro_id IS NOT NULL THEN 1 ELSE 0 END), 0) AS cancelled
+     FROM jobs WHERE customer_id = ?`, [u.id])!;
+  res.json({
+    customer: {
+      id: u.id, name: u.name, area: u.city ?? null, rating: u.rating_avg, ratingCount: u.rating_count,
+      jobsPosted: n.posted, jobsDone: n.done, cancelledAfterHire: n.cancelled, memberSince: u.created_at,
+    },
+    reviews: reviewsAbout(u.id),
+  });
+});
 
 api.get('/me', (req, res) => {
   res.json(meView(me(req)));
@@ -369,6 +393,17 @@ api.post('/uploads/video', requireRole('customer'), videoQuota,
       const ext = sniffVideo(await firstBytes(video.path));
       if (!ext) throw bad('That file is not a video we can use. Please record an MP4 or WebM video.');
       const url = await saveVideo(video.path, ext);
+      if (await videoCopiesOn()) {
+        // A copy every phone can play is made in the background (see services/playable.ts).
+        if (usingS3()) {
+          const keep = path.join(config.tmpDir, `${crypto.randomUUID()}.${ext}`);
+          await fs.rename(video.path, keep);
+          makePlayable(keep, ext, url, true);
+        } else {
+          const local = await resolveFile(url.slice('/files/'.length));
+          if (local && 'file' in local) makePlayable(local.file, ext, url, false);
+        }
+      }
       const posterUrl = poster && poster.size <= 3 * 1024 * 1024 ? await saveImage(await fs.readFile(poster.path), poster.mimetype) : null;
       res.status(201).json({ url, posterUrl, sizeMb: Math.round((video.size / 1048576) * 10) / 10 });
     } finally {

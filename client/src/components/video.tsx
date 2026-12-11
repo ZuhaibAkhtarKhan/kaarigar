@@ -295,21 +295,3 @@ export function JobVideo({ src, poster, className = 'h-56' }: { src: string; pos
       onError={() => setFailed(true)} className={`w-full rounded-2xl bg-black object-contain ${className}`} />
   );
 }
-
-/** Small picture for lists: the photo, or the video's still frame, marked when there is a video. */
-export function MediaThumb({ photo, video, poster, className = 'mt-2 h-32' }: { photo: string | null; video: string | null; poster: string | null; className?: string }) {
-  const t = useT();
-  const img = photo ?? poster;
-  if (!img && !video) return null;
-  return (
-    <div className={`relative w-full overflow-hidden rounded-2xl bg-ink ${className}`}>
-      {img && <img src={img} alt="" className="h-full w-full object-cover" />}
-      {!img && <Play className="absolute inset-0 m-auto h-10 w-10 fill-white/80 text-white/80" />}
-      {video && (
-        <span className="absolute bottom-2 start-2 inline-flex items-center gap-1 rounded-full bg-black/70 px-2 py-1 text-[11px] font-bold text-white">
-          <Play className="h-3 w-3 fill-current" />{t('Video', 'Video', 'ویڈیو')}
-        </span>
-      )}
-    </div>
-  );
-}
