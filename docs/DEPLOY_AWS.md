@@ -61,7 +61,10 @@ sudo docker run -d --name caddy --restart unless-stopped --network web -p 80:80 
   -v caddy-data:/data caddy:2 caddy reverse-proxy --from $HOST --to kaarigar:8080
 ```
 
-## 5. Firebase phone sign-in
+## 5. Firebase phone sign-in (optional)
+
+Without Firebase the app uses **open sign-in**: typing a Pakistani mobile number signs you in, with no SMS code. That is enough for a demo; anyone who types a number in `ADMIN_PHONES` also gets the reviewer screen. Set up Firebase only if you want real SMS codes:
+
 
 1. [console.firebase.google.com](https://console.firebase.google.com) → **Add project** (Google Analytics not needed).
 2. **Build → Authentication → Get started → Sign-in method → Phone → Enable.**
@@ -78,10 +81,11 @@ Create `/home/ec2-user/kaarigar.env` (not inside the repo), e.g. with `nano ~/ka
 ```
 AWS_REGION=ap-southeast-2
 S3_BUCKET=YOUR_BUCKET_NAME
-FIREBASE_API_KEY=YOUR_FIREBASE_WEB_API_KEY
-FIREBASE_AUTH_DOMAIN=your-project.firebaseapp.com
-FIREBASE_PROJECT_ID=your-project
-FIREBASE_APP_ID=YOUR_FIREBASE_APP_ID
+# Optional: real SMS codes (step 5). Leave out for open sign-in.
+# FIREBASE_API_KEY=YOUR_FIREBASE_WEB_API_KEY
+# FIREBASE_AUTH_DOMAIN=your-project.firebaseapp.com
+# FIREBASE_PROJECT_ID=your-project
+# FIREBASE_APP_ID=YOUR_FIREBASE_APP_ID
 ADMIN_PHONES=03XXXXXXXXX
 # Optional: Gemini reads job requests, job photos and videos, and CNIC photos.
 # Leave out to use keyword rules and on-server OCR instead.

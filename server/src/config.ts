@@ -56,6 +56,11 @@ export const config = {
    * no SMS. Refused when NODE_ENV=production.
    */
   devLogin: bool(env.DEV_LOGIN, false) && env.NODE_ENV !== 'production',
+  /**
+   * No phone check at all: typing a number signs you in. On by default when
+   * Firebase is not configured; OPEN_LOGIN=0 turns it off.
+   */
+  openLogin: bool(env.OPEN_LOGIN, true) && !(firebase.apiKey && firebase.projectId),
   /** Phones of people who review handyman CNIC verifications. */
   adminPhones: list(env.ADMIN_PHONES).map(normalise).filter((p): p is string => Boolean(p)),
   jobExpiryMinutes: Number(env.JOB_EXPIRY_MINUTES ?? 60),

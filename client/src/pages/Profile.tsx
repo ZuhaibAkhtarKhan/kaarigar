@@ -7,7 +7,7 @@ import type { Me } from '../lib/types';
 import { Avatar, Button, Card, LangSwitch, SectionTitle, Stars } from '../components/ui';
 import { AddressPicker, addressComplete, emptyAddress, type AddressDraft } from '../components/AddressPicker';
 
-interface Health { storage: 's3' | 'local'; phoneAuth: 'firebase' | 'dev' | 'off'; ai: 'gemini' | 'off'; aiModel: string | null }
+interface Health { storage: 's3' | 'local'; phoneAuth: 'firebase' | 'dev' | 'open' | 'off'; ai: 'gemini' | 'off'; aiModel: string | null }
 
 export default function Profile() {
   const t = useT();
@@ -120,7 +120,7 @@ export default function Profile() {
         <>
           <SectionTitle>{t('How Kaarigar runs', 'Kaarigar kaise chalta hai', 'کاریگر کیسے چلتا ہے')}</SectionTitle>
           <Card className="space-y-2 text-xs text-ink-2">
-            <p className="flex items-center gap-2"><Server className="h-4 w-4 text-muted" />{t('Phone verification', 'Phone tasdeeq', 'فون کی تصدیق')}: <b>{health.phoneAuth === 'firebase' ? 'SMS (Firebase Authentication)' : health.phoneAuth === 'dev' ? 'development codes' : 'off'}</b></p>
+            <p className="flex items-center gap-2"><Server className="h-4 w-4 text-muted" />{t('Phone verification', 'Phone tasdeeq', 'فون کی تصدیق')}: <b>{health.phoneAuth === 'firebase' ? 'SMS (Firebase Authentication)' : health.phoneAuth === 'dev' ? 'development codes' : health.phoneAuth === 'open' ? 'off (number only)' : 'off'}</b></p>
             <p className="flex items-center gap-2"><Server className="h-4 w-4 text-muted" />{t('Reading requests and CNICs', 'Request aur CNIC parhna', 'درخواست اور شناختی کارڈ پڑھنا')}: <b>{health.ai === 'gemini' ? `Google Gemini${health.aiModel ? ` (${health.aiModel})` : ''}` : 'keyword rules and on-server OCR'}</b></p>
             <p className="flex items-center gap-2"><Server className="h-4 w-4 text-muted" />{t('Photos & CNIC images', 'Tasveerein aur CNIC', 'تصاویر اور شناختی کارڈ')}: <b>{health.storage === 's3' ? 'Amazon S3 (private, encrypted)' : t('server disk', 'server disk', 'سرور ڈسک')}</b></p>
           </Card>

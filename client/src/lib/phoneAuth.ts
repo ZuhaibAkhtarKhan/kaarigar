@@ -19,6 +19,13 @@ export function toE164(raw: string): string | null {
   return m ? `+92${m[1]}` : null;
 }
 
+/** Open sign-in (server without Firebase): the number alone signs in. */
+export async function openSignIn(rawPhone: string): Promise<AuthResult> {
+  const phone = toE164(rawPhone);
+  if (!phone) throw new Error('Enter a Pakistani mobile number like 0300 1234567');
+  return post<AuthResult>('/auth/open', { phone });
+}
+
 type Confirm = (code: string) => Promise<AuthResult>;
 let verifier: { clear: () => void } | null = null;
 

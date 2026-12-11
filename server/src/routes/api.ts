@@ -54,7 +54,7 @@ api.get('/health', (_req, res) => {
   res.json({
     ok: true,
     storage: usingS3() ? 's3' : 'local',
-    phoneAuth: config.firebaseEnabled ? 'firebase' : config.devLogin ? 'dev' : 'off',
+    phoneAuth: config.firebaseEnabled ? 'firebase' : config.devLogin ? 'dev' : config.openLogin ? 'open' : 'off',
     ai: ai.enabled ? 'gemini' : 'off',
     aiModel: ai.model,
   });
@@ -65,6 +65,7 @@ api.get('/config', (_req, res) => {
   res.json({
     firebase: config.firebaseEnabled ? config.firebase : null,
     devLogin: config.devLogin,
+    openLogin: config.openLogin && !config.devLogin,
     storage: usingS3() ? 's3' : 'local',
     ai: geminiEnabled(),
     maxVideoMb: config.maxVideoMb,
@@ -135,6 +136,14 @@ function afterPhoneProof(phone: string) {
 api.post('/auth/firebase', async (req, res) => {
   const { idToken } = parse(z.object({ idToken: z.string().min(20).max(4096) }), req.body);
   res.json(afterPhoneProof(await phoneFromFirebase(idToken)));
+});
+
+// Open sign-in (no Firebase): the number is taken as given, no code.
+api.post('/auth/open', (req, res) => {
+  if (!config.openLogin) throw new HttpError(404, 'Not found');
+  const phone = normalisePhone(parse(z.object({ phone: z.string() }), req.body).phone);
+  if (!phone) throw bad('Enter a Pakistani mobile number like 0300 1234567');
+  res.json(afterPhoneProof(phone));
 });
 
 api.post('/auth/dev/send', (req, res) => {

@@ -25,6 +25,8 @@ export interface Locations {
 export interface AppConfig {
   firebase: { apiKey: string; authDomain: string; projectId: string; appId: string } | null;
   devLogin: boolean;
+  /** No phone check: the number typed is the account. */
+  openLogin: boolean;
   storage: 's3' | 'local';
   /** Google Gemini is configured (request and card reading). */
   ai: boolean;

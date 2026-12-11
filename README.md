@@ -63,7 +63,7 @@ npm start              # http://localhost:8080
 
 Optional: put a Gemini key (from Google AI Studio) in `.env` as `GEMINI_API_KEY`, then run `npm run check:gemini` to confirm it works with the sample requests and the made-up cards in [samples/](samples/).
 
-With `DEV_LOGIN=1` the 6-digit sign-in code is printed in the server console instead of being sent by SMS (development only; it is switched off when `NODE_ENV=production`). For real SMS, fill in the `FIREBASE_*` values: setup steps are in [docs/DEPLOY_AWS.md](docs/DEPLOY_AWS.md#firebase-phone-sign-in).
+With `DEV_LOGIN=1` the 6-digit sign-in code is printed in the server console instead of being sent by SMS (development only; it is switched off when `NODE_ENV=production`). Without `DEV_LOGIN` or Firebase the app uses open sign-in: the number alone signs you in, no code (`OPEN_LOGIN=0` turns this off). For real SMS, fill in the `FIREBASE_*` values: setup steps are in [docs/DEPLOY_AWS.md](docs/DEPLOY_AWS.md#firebase-phone-sign-in).
 
 To review CNICs, sign up with a number listed in `ADMIN_PHONES`; a **Review handyman CNICs** link appears on the profile page.
 

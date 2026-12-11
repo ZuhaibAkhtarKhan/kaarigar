@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import { ArrowLeft, Hammer, Home, ShieldCheck, Wrench } from 'lucide-react';
 import { post } from '../lib/api';
 import { useApp, useT, useText3 } from '../lib/app';
-import { getConfig, sendCode, type AuthResult } from '../lib/phoneAuth';
+import { getConfig, openSignIn, sendCode, type AuthResult } from '../lib/phoneAuth';
 import type { Me, Role } from '../lib/types';
 import { Button, LangSwitch } from '../components/ui';
 import { AddressPicker, addressComplete, emptyAddress, type AddressDraft } from '../components/AddressPicker';
@@ -25,8 +25,9 @@ export default function Login() {
   const [address, setAddress] = useState<AddressDraft>(emptyAddress());
   const [resendIn, setResendIn] = useState(0);
   const confirmRef = useRef<((code: string) => Promise<AuthResult>) | null>(null);
+  const [open, setOpen] = useState(false);
 
-  useEffect(() => { void getConfig().catch(() => {}); }, []);
+  useEffect(() => { void getConfig().then((c) => setOpen(c.openLogin)).catch(() => {}); }, []);
   useEffect(() => {
     if (resendIn <= 0) return;
     const id = setTimeout(() => setResendIn((n) => n - 1), 1000);
@@ -54,15 +55,29 @@ export default function Login() {
     }
   };
 
+  const after = (r: AuthResult) => {
+    if ('needsProfile' in r) {
+      setTicket(r.ticket);
+      setStep('profile');
+    } else done(r.token, r.user);
+  };
+
+  const enter = async () => {
+    setBusy(true);
+    try {
+      after(await openSignIn(phone));
+    } catch (e) {
+      toast((e as Error).message, 'bad');
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const verify = async () => {
     if (!confirmRef.current) return;
     setBusy(true);
     try {
-      const r = await confirmRef.current(code);
-      if ('needsProfile' in r) {
-        setTicket(r.ticket);
-        setStep('profile');
-      } else done(r.token, r.user);
+      after(await confirmRef.current(code));
     } catch (e) {
       toast((e as Error).message, 'bad');
     } finally {
@@ -114,13 +129,15 @@ export default function Login() {
               <input inputMode="tel" autoComplete="tel" placeholder="0300 1234567" value={phone} onChange={(e) => setPhone(e.target.value)}
                 className="num flex-1 bg-transparent text-lg font-bold outline-none" />
             </div>
-            <Button className="mt-4 w-full" size="lg" loading={busy} disabled={phone.replace(/\D/g, '').length < 10} onClick={requestCode}>
-              {t('Get code', 'Code bhejein', 'کوڈ بھیجیں')}
+            <Button className="mt-4 w-full" size="lg" loading={busy} disabled={phone.replace(/\D/g, '').length < 10} onClick={open ? enter : requestCode}>
+              {open ? t('Continue', 'Aagay barhein', 'آگے بڑھیں') : t('Get code', 'Code bhejein', 'کوڈ بھیجیں')}
             </Button>
 
             <p className="mt-4 flex items-start gap-2 text-xs text-muted">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-money" />
-              {t('We send a 6-digit code by SMS to prove the number is yours. Handymen also verify their CNIC before they can take jobs.',
+              {open ? t('Your mobile number is your account. Handymen verify their CNIC before they can take jobs.',
+                'Aap ka mobile number hi aap ka account hai. Kaarigar kaam lene se pehle apna CNIC verify karte hain.',
+                'آپ کا موبائل نمبر ہی آپ کا اکاؤنٹ ہے۔ کاریگر کام لینے سے پہلے اپنا شناختی کارڈ تصدیق کرواتے ہیں۔') : t('We send a 6-digit code by SMS to prove the number is yours. Handymen also verify their CNIC before they can take jobs.',
                 'Hum SMS se 6 hindson ka code bhejte hain taa ke number aap ka sabit ho. Kaarigar kaam lene se pehle apna CNIC bhi verify karte hain.',
                 'ہم ایس ایم ایس سے 6 ہندسوں کا کوڈ بھیجتے ہیں تاکہ نمبر آپ کا ثابت ہو۔ کاریگر کام لینے سے پہلے اپنا شناختی کارڈ بھی تصدیق کرواتے ہیں۔')}
             </p>

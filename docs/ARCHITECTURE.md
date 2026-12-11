@@ -60,7 +60,7 @@ Guards enforced in [services/jobs.ts](../server/src/services/jobs.ts):
 2. After the code is entered, Firebase gives the browser a signed ID token. The server verifies its signature, issuer, audience and age, and reads the phone number from it.
 3. A known number gets a session token. A new number gets a 30-minute **sign-up ticket** (HMAC-signed) so the person can fill in their role, name, skills and address without a second SMS.
 
-`DEV_LOGIN=1` swaps step 1–2 for a code printed in the server console, for local development only. It is ignored in production.
+Without Firebase, open sign-in skips steps 1–2: the number typed is taken as the account (`OPEN_LOGIN=0` turns it off). `DEV_LOGIN=1` swaps step 1–2 for a code printed in the server console, for local development only. It is ignored in production.
 
 ## CNIC verification ([services/verification.ts](../server/src/services/verification.ts))
 

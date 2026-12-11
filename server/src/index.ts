@@ -68,7 +68,7 @@ setInterval(() => sweepTmp(3_600_000), 600_000).unref();
 
 server.listen(config.port, () => {
   console.log(`Kaarigar running on http://localhost:${config.port}`);
-  console.log(`  Phone sign-in: ${config.firebaseEnabled ? `Firebase (${config.firebase.projectId})` : config.devLogin ? 'DEV_LOGIN (codes printed here; not for real users)' : 'NOT CONFIGURED - set FIREBASE_* (see .env.example)'}`);
+  console.log(`  Phone sign-in: ${config.firebaseEnabled ? `Firebase (${config.firebase.projectId})` : config.devLogin ? 'DEV_LOGIN (codes printed here; not for real users)' : config.openLogin ? 'OPEN - any number signs in without a code (set FIREBASE_* for SMS)' : 'NOT CONFIGURED - set FIREBASE_* (see .env.example)'}`);
   console.log(`  Images: ${config.aws.s3Bucket ? `Amazon S3 (${config.aws.s3Bucket})` : 'local disk (set S3_BUCKET for Amazon S3)'}`);
   console.log(`  CNIC reviewers: ${config.adminPhones.length ? config.adminPhones.length + ' number(s) in ADMIN_PHONES' : 'none - set ADMIN_PHONES'}`);
 });
