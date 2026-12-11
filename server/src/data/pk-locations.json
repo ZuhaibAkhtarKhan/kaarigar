@@ -1,0 +1,1632 @@
+{
+  "source": "Pakistan Bureau of Statistics, 7th Population & Housing Census 2023, Table 1 district/tehsil files (https://pbs.gov.pk/result-excel/ , e.g. https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_1_punjab_districts.xlsx); OCHA/HDX Pakistan Subnational Administrative Boundaries COD-AB, 2024 (https://data.humdata.org/dataset/cod-ab-pak); Wikipedia tehsil/district navboxes for Punjab, KP, Balochistan, Gilgit-Baltistan, Azad Kashmir (https://en.wikipedia.org/wiki/List_of_tehsils_of_Punjab,_Pakistan); later notifications per press: Punjab 5 new districts Oct 2022 (https://www.dawn.com/news/1715267), KP Paharpur 2025 (https://propakistani.pk/2025/11/27/kp-gets-new-district/), KP Upper Swat Jan 2026 (https://www.dawn.com/news/1969386), Balochistan restructuring 8 Jul 2026 (https://www.dawn.com/news/2014627, https://arynews.tv/balochistan-divided-11-divisions-41-districts)",
+  "asOf": "2026",
+  "provinces": [
+    {
+      "name": "Punjab",
+      "districts": [
+        {
+          "name": "Attock",
+          "cities": [
+            "Attock",
+            "Fateh Jang",
+            "Hasan Abdal",
+            "Hazro",
+            "Jand",
+            "Pindi Gheb"
+          ]
+        },
+        {
+          "name": "Bahawalnagar",
+          "cities": [
+            "Bahawalnagar",
+            "Chishtian",
+            "Fort Abbas",
+            "Haroonabad",
+            "Minchinabad"
+          ]
+        },
+        {
+          "name": "Bahawalpur",
+          "cities": [
+            "Ahmadpur East",
+            "Bahawalpur City",
+            "Bahawalpur Saddar",
+            "Hasilpur",
+            "Khairpur Tamewali",
+            "Yazman"
+          ]
+        },
+        {
+          "name": "Bhakkar",
+          "cities": [
+            "Bhakkar",
+            "Darya Khan",
+            "Kalur Kot",
+            "Mankera"
+          ]
+        },
+        {
+          "name": "Chakwal",
+          "cities": [
+            "Chakwal",
+            "Choa Saidan Shah",
+            "Kallar Kahar"
+          ]
+        },
+        {
+          "name": "Chiniot",
+          "cities": [
+            "Bhawana",
+            "Chiniot",
+            "Lalian"
+          ]
+        },
+        {
+          "name": "Dera Ghazi Khan",
+          "cities": [
+            "Dera Ghazi Khan",
+            "Kot Chutta"
+          ]
+        },
+        {
+          "name": "Faisalabad",
+          "cities": [
+            "Chak Jhumra",
+            "Faisalabad City",
+            "Faisalabad Saddar",
+            "Jaranwala",
+            "Samundri",
+            "Tandlianwala"
+          ]
+        },
+        {
+          "name": "Gujranwala",
+          "cities": [
+            "Gujranwala City",
+            "Gujranwala Saddar",
+            "Kamoke",
+            "Nowshera Virkan"
+          ]
+        },
+        {
+          "name": "Gujrat",
+          "cities": [
+            "Gujrat",
+            "Jalalpur Jattan",
+            "Kharian",
+            "Kunjah",
+            "Sarai Alamgir"
+          ]
+        },
+        {
+          "name": "Hafizabad",
+          "cities": [
+            "Hafizabad",
+            "Pindi Bhattian"
+          ]
+        },
+        {
+          "name": "Jhang",
+          "cities": [
+            "Ahmadpur Sial",
+            "Athara Hazari",
+            "Jhang",
+            "Shorkot"
+          ]
+        },
+        {
+          "name": "Jhelum",
+          "cities": [
+            "Dina",
+            "Jhelum",
+            "Pind Dadan Khan",
+            "Sohawa"
+          ]
+        },
+        {
+          "name": "Kasur",
+          "cities": [
+            "Chunian",
+            "Kasur",
+            "Kot Radha Kishan",
+            "Pattoki"
+          ]
+        },
+        {
+          "name": "Khanewal",
+          "cities": [
+            "Jahanian",
+            "Kabirwala",
+            "Khanewal",
+            "Mian Channu"
+          ]
+        },
+        {
+          "name": "Khushab",
+          "cities": [
+            "Khushab",
+            "Naushera",
+            "Noorpur Thal",
+            "Quaidabad"
+          ]
+        },
+        {
+          "name": "Kot Addu",
+          "cities": [
+            "Chowk Sarwar Shaheed",
+            "Kot Addu"
+          ]
+        },
+        {
+          "name": "Lahore",
+          "cities": [
+            "Iqbal Town",
+            "Lahore Cantt",
+            "Lahore City",
+            "Lahore Saddar",
+            "Model Town",
+            "Nishtar",
+            "Raiwind",
+            "Ravi",
+            "Shalimar",
+            "Wagah"
+          ]
+        },
+        {
+          "name": "Layyah",
+          "cities": [
+            "Chaubara",
+            "Karor Lal Esan",
+            "Layyah"
+          ]
+        },
+        {
+          "name": "Lodhran",
+          "cities": [
+            "Dunyapur",
+            "Kahror Pacca",
+            "Lodhran"
+          ]
+        },
+        {
+          "name": "Mandi Bahauddin",
+          "cities": [
+            "Malakwal",
+            "Mandi Bahauddin",
+            "Phalia"
+          ]
+        },
+        {
+          "name": "Mianwali",
+          "cities": [
+            "Isakhel",
+            "Mianwali",
+            "Piplan"
+          ]
+        },
+        {
+          "name": "Multan",
+          "cities": [
+            "Jalalpur Pirwala",
+            "Multan City",
+            "Multan Saddar",
+            "Shujabad"
+          ]
+        },
+        {
+          "name": "Murree",
+          "cities": [
+            "Kotli Sattian",
+            "Murree"
+          ]
+        },
+        {
+          "name": "Muzaffargarh",
+          "cities": [
+            "Alipur",
+            "Jatoi",
+            "Muzaffargarh"
+          ]
+        },
+        {
+          "name": "Nankana Sahib",
+          "cities": [
+            "Nankana Sahib",
+            "Sangla Hill",
+            "Shah Kot"
+          ]
+        },
+        {
+          "name": "Narowal",
+          "cities": [
+            "Narowal",
+            "Shakargarh",
+            "Zafarwal"
+          ]
+        },
+        {
+          "name": "Okara",
+          "cities": [
+            "Depalpur",
+            "Okara",
+            "Renala Khurd"
+          ]
+        },
+        {
+          "name": "Pakpattan",
+          "cities": [
+            "Arifwala",
+            "Pakpattan"
+          ]
+        },
+        {
+          "name": "Rahim Yar Khan",
+          "cities": [
+            "Khanpur",
+            "Liaquatpur",
+            "Rahim Yar Khan",
+            "Sadiqabad"
+          ]
+        },
+        {
+          "name": "Rajanpur",
+          "cities": [
+            "De-Excluded Area Rajanpur",
+            "Jampur",
+            "Rajanpur",
+            "Rojhan"
+          ]
+        },
+        {
+          "name": "Rawalpindi",
+          "cities": [
+            "Gujar Khan",
+            "Kahuta",
+            "Kallar Syedan",
+            "Rawalpindi",
+            "Taxila"
+          ]
+        },
+        {
+          "name": "Sahiwal",
+          "cities": [
+            "Chichawatni",
+            "Sahiwal"
+          ]
+        },
+        {
+          "name": "Sargodha",
+          "cities": [
+            "Bhalwal",
+            "Bhera",
+            "Kot Momin",
+            "Sahiwal",
+            "Sargodha",
+            "Shahpur",
+            "Sillanwali"
+          ]
+        },
+        {
+          "name": "Sheikhupura",
+          "cities": [
+            "Ferozewala",
+            "Muridke",
+            "Safdarabad",
+            "Sharaqpur",
+            "Sheikhupura"
+          ]
+        },
+        {
+          "name": "Sialkot",
+          "cities": [
+            "Daska",
+            "Pasrur",
+            "Sambrial",
+            "Sialkot"
+          ]
+        },
+        {
+          "name": "Talagang",
+          "cities": [
+            "Lawa",
+            "Talagang"
+          ]
+        },
+        {
+          "name": "Taunsa",
+          "cities": [
+            "Koh-e-Suleman",
+            "Taunsa",
+            "Wahova"
+          ]
+        },
+        {
+          "name": "Toba Tek Singh",
+          "cities": [
+            "Gojra",
+            "Kamalia",
+            "Pir Mahal",
+            "Toba Tek Singh"
+          ]
+        },
+        {
+          "name": "Vehari",
+          "cities": [
+            "Burewala",
+            "Mailsi",
+            "Vehari"
+          ]
+        },
+        {
+          "name": "Wazirabad",
+          "cities": [
+            "Alipur Chatha",
+            "Wazirabad"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sindh",
+      "districts": [
+        {
+          "name": "Badin",
+          "cities": [
+            "Badin",
+            "Matli",
+            "Shaheed Fazil Rahu",
+            "Talhar",
+            "Tando Bago"
+          ]
+        },
+        {
+          "name": "Dadu",
+          "cities": [
+            "Dadu",
+            "Johi",
+            "Khairpur Nathan Shah",
+            "Mehar"
+          ]
+        },
+        {
+          "name": "Ghotki",
+          "cities": [
+            "Daharki",
+            "Ghotki",
+            "Khangarh",
+            "Mirpur Mathelo",
+            "Ubauro"
+          ]
+        },
+        {
+          "name": "Hyderabad",
+          "cities": [
+            "Hyderabad City",
+            "Hyderabad Rural",
+            "Latifabad",
+            "Qasimabad"
+          ]
+        },
+        {
+          "name": "Jacobabad",
+          "cities": [
+            "Garhi Khairo",
+            "Jacobabad",
+            "Thul"
+          ]
+        },
+        {
+          "name": "Jamshoro",
+          "cities": [
+            "Kotri",
+            "Manjhand",
+            "Sehwan",
+            "Thano Bula Khan"
+          ]
+        },
+        {
+          "name": "Kambar Shahdadkot",
+          "cities": [
+            "Kambar",
+            "Miro Khan",
+            "Nasirabad",
+            "Qubo Saeed Khan",
+            "Shahdadkot",
+            "Sijawal Junejo",
+            "Warah"
+          ]
+        },
+        {
+          "name": "Karachi Central",
+          "cities": [
+            "Gulberg",
+            "Liaquatabad",
+            "Nazimabad",
+            "New Karachi",
+            "North Nazimabad"
+          ]
+        },
+        {
+          "name": "Karachi East",
+          "cities": [
+            "Ferozabad",
+            "Gulshan-e-Iqbal",
+            "Gulzar-e-Hijri",
+            "Jamshed Quarters"
+          ]
+        },
+        {
+          "name": "Karachi South",
+          "cities": [
+            "Aram Bagh",
+            "Civil Lines",
+            "Garden",
+            "Lyari",
+            "Saddar"
+          ]
+        },
+        {
+          "name": "Karachi West",
+          "cities": [
+            "Manghopir",
+            "Mominabad",
+            "Orangi"
+          ]
+        },
+        {
+          "name": "Kashmore",
+          "cities": [
+            "Kandhkot",
+            "Kashmore",
+            "Tangwani"
+          ]
+        },
+        {
+          "name": "Keamari",
+          "cities": [
+            "Baldia",
+            "Keamari",
+            "Mauripur",
+            "SITE"
+          ]
+        },
+        {
+          "name": "Khairpur",
+          "cities": [
+            "Faiz Ganj",
+            "Gambat",
+            "Khairpur",
+            "Kingri",
+            "Kot Diji",
+            "Nara",
+            "Sobho Dero",
+            "Thari Mirwah"
+          ]
+        },
+        {
+          "name": "Korangi",
+          "cities": [
+            "Korangi",
+            "Landhi",
+            "Model Colony",
+            "Shah Faisal"
+          ]
+        },
+        {
+          "name": "Larkana",
+          "cities": [
+            "Bakrani",
+            "Dokri",
+            "Larkana",
+            "Ratodero"
+          ]
+        },
+        {
+          "name": "Malir",
+          "cities": [
+            "Airport",
+            "Bin Qasim",
+            "Gadap",
+            "Ibrahim Hyderi",
+            "Murad Memon",
+            "Shah Mureed"
+          ]
+        },
+        {
+          "name": "Matiari",
+          "cities": [
+            "Hala",
+            "Matiari",
+            "Saeedabad"
+          ]
+        },
+        {
+          "name": "Mirpur Khas",
+          "cities": [
+            "Digri",
+            "Hussain Bux Mari",
+            "Jhuddo",
+            "Kot Ghulam Muhammad",
+            "Mirpur Khas",
+            "Shujaabad",
+            "Sindhri"
+          ]
+        },
+        {
+          "name": "Naushahro Feroze",
+          "cities": [
+            "Bhiria",
+            "Kandiaro",
+            "Mehrabpur",
+            "Moro",
+            "Naushahro Feroze"
+          ]
+        },
+        {
+          "name": "Sanghar",
+          "cities": [
+            "Jam Nawaz Ali",
+            "Khipro",
+            "Sanghar",
+            "Shahdadpur",
+            "Sinjhoro",
+            "Tando Adam"
+          ]
+        },
+        {
+          "name": "Shaheed Benazirabad",
+          "cities": [
+            "Daur",
+            "Kazi Ahmed",
+            "Nawabshah",
+            "Sakrand"
+          ]
+        },
+        {
+          "name": "Shikarpur",
+          "cities": [
+            "Garhi Yasin",
+            "Khanpur",
+            "Lakhi",
+            "Shikarpur"
+          ]
+        },
+        {
+          "name": "Sujawal",
+          "cities": [
+            "Jati",
+            "Kharo Chan",
+            "Mirpur Bathoro",
+            "Shah Bunder",
+            "Sujawal"
+          ]
+        },
+        {
+          "name": "Sukkur",
+          "cities": [
+            "New Sukkur",
+            "Pano Aqil",
+            "Rohri",
+            "Salehpat",
+            "Sukkur City"
+          ]
+        },
+        {
+          "name": "Tando Allahyar",
+          "cities": [
+            "Chamber",
+            "Jhando Mari",
+            "Tando Allahyar"
+          ]
+        },
+        {
+          "name": "Tando Muhammad Khan",
+          "cities": [
+            "Bulri Shah Karim",
+            "Tando Ghulam Hyder",
+            "Tando Muhammad Khan"
+          ]
+        },
+        {
+          "name": "Tharparkar",
+          "cities": [
+            "Chachro",
+            "Dahli",
+            "Diplo",
+            "Islamkot",
+            "Kaloi",
+            "Mithi",
+            "Nagarparkar"
+          ]
+        },
+        {
+          "name": "Thatta",
+          "cities": [
+            "Ghorabari",
+            "Keti Bunder",
+            "Mirpur Sakro",
+            "Thatta"
+          ]
+        },
+        {
+          "name": "Umerkot",
+          "cities": [
+            "Kunri",
+            "Pithoro",
+            "Samaro",
+            "Umerkot"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Khyber Pakhtunkhwa",
+      "districts": [
+        {
+          "name": "Abbottabad",
+          "cities": [
+            "Abbottabad",
+            "Havelian",
+            "Lora",
+            "Lower Tanawal"
+          ]
+        },
+        {
+          "name": "Allai",
+          "cities": [
+            "Allai"
+          ]
+        },
+        {
+          "name": "Bajaur",
+          "cities": [
+            "Bar Chamarkand",
+            "Barang",
+            "Khar",
+            "Mamund",
+            "Nawagai",
+            "Salarzai",
+            "Utman Khel"
+          ]
+        },
+        {
+          "name": "Bannu",
+          "cities": [
+            "Baka Khel",
+            "Bannu",
+            "Domel",
+            "Kakki",
+            "Miryan",
+            "Wazir"
+          ]
+        },
+        {
+          "name": "Batagram",
+          "cities": [
+            "Batagram"
+          ]
+        },
+        {
+          "name": "Buner",
+          "cities": [
+            "Chagharzai",
+            "Daggar",
+            "Gadezai",
+            "Gagra",
+            "Khado Khel",
+            "Mandanr"
+          ]
+        },
+        {
+          "name": "Central Dir",
+          "cities": [
+            "Akhagram Karo",
+            "Larjam",
+            "Nehag Dara",
+            "Sahib Abad",
+            "Wari"
+          ]
+        },
+        {
+          "name": "Charsadda",
+          "cities": [
+            "Charsadda",
+            "Shabqadar",
+            "Tangi"
+          ]
+        },
+        {
+          "name": "Dera Ismail Khan",
+          "cities": [
+            "Daraban",
+            "Darazinda",
+            "Dera Ismail Khan",
+            "Kulachi",
+            "Paroa"
+          ]
+        },
+        {
+          "name": "Hangu",
+          "cities": [
+            "Hangu",
+            "Thall"
+          ]
+        },
+        {
+          "name": "Haripur",
+          "cities": [
+            "Ghazi",
+            "Haripur",
+            "Khanpur"
+          ]
+        },
+        {
+          "name": "Karak",
+          "cities": [
+            "Banda Daud Shah",
+            "Karak",
+            "Takht-e-Nasrati"
+          ]
+        },
+        {
+          "name": "Khyber",
+          "cities": [
+            "Bara",
+            "Jamrud",
+            "Landi Kotal",
+            "Mula Gori"
+          ]
+        },
+        {
+          "name": "Kohat",
+          "cities": [
+            "Darra Adam Khel",
+            "Gumbat",
+            "Kohat",
+            "Lachi"
+          ]
+        },
+        {
+          "name": "Kolai Palas",
+          "cities": [
+            "Bataira Kolai",
+            "Palas"
+          ]
+        },
+        {
+          "name": "Kurram",
+          "cities": [
+            "Central Kurram",
+            "Lower Kurram",
+            "Upper Kurram"
+          ]
+        },
+        {
+          "name": "Lakki Marwat",
+          "cities": [
+            "Bettani",
+            "Ghazni Khel",
+            "Lakki Marwat",
+            "Serai Naurang"
+          ]
+        },
+        {
+          "name": "Lower Chitral",
+          "cities": [
+            "Chitral",
+            "Drosh"
+          ]
+        },
+        {
+          "name": "Lower Dir",
+          "cities": [
+            "Adenzai",
+            "Balambat",
+            "Khal",
+            "Lal Qila",
+            "Munda",
+            "Samarbagh",
+            "Talash",
+            "Timergara"
+          ]
+        },
+        {
+          "name": "Lower Kohistan",
+          "cities": [
+            "Bankad Ranolia",
+            "Pattan"
+          ]
+        },
+        {
+          "name": "Lower South Waziristan",
+          "cities": [
+            "Birmil",
+            "Toi Khulla",
+            "Wana"
+          ]
+        },
+        {
+          "name": "Malakand",
+          "cities": [
+            "Sam Ranizai (Dargai)",
+            "Swat Ranizai (Batkhela)"
+          ]
+        },
+        {
+          "name": "Mansehra",
+          "cities": [
+            "Baffa Pakhal",
+            "Balakot",
+            "Darband",
+            "Mansehra",
+            "Oghi"
+          ]
+        },
+        {
+          "name": "Mardan",
+          "cities": [
+            "Garhi Kapura",
+            "Katlang",
+            "Mardan",
+            "Rustam",
+            "Takht Bhai"
+          ]
+        },
+        {
+          "name": "Mohmand",
+          "cities": [
+            "Ambar Utman Khel",
+            "Halimzai",
+            "Pindiali",
+            "Prang Ghar",
+            "Safi",
+            "Upper Mohmand",
+            "Yakaghund"
+          ]
+        },
+        {
+          "name": "North Waziristan",
+          "cities": [
+            "Datta Khel",
+            "Dossali",
+            "Gharyum",
+            "Ghulam Khan",
+            "Mir Ali",
+            "Miran Shah",
+            "Razmak",
+            "Shawal",
+            "Shewa",
+            "Spinwam"
+          ]
+        },
+        {
+          "name": "Nowshera",
+          "cities": [
+            "Jehangira",
+            "Nowshera",
+            "Pabbi"
+          ]
+        },
+        {
+          "name": "Orakzai",
+          "cities": [
+            "Central Orakzai",
+            "Ismailzai",
+            "Lower Orakzai",
+            "Upper Orakzai"
+          ]
+        },
+        {
+          "name": "Paharpur",
+          "cities": [
+            "Paharpur",
+            "Paniala"
+          ]
+        },
+        {
+          "name": "Peshawar",
+          "cities": [
+            "Badaber",
+            "Chamkani",
+            "Hassan Khel",
+            "Mathra",
+            "Peshawar",
+            "Pishtakhara",
+            "Shah Alam"
+          ]
+        },
+        {
+          "name": "Shangla",
+          "cities": [
+            "Alpuri",
+            "Besham",
+            "Chakesar",
+            "Makhuzai",
+            "Martung",
+            "Puran"
+          ]
+        },
+        {
+          "name": "Swabi",
+          "cities": [
+            "Lahor",
+            "Razzar",
+            "Swabi",
+            "Topi"
+          ]
+        },
+        {
+          "name": "Swat",
+          "cities": [
+            "Babuzai",
+            "Barikot",
+            "Charbagh",
+            "Kabal"
+          ]
+        },
+        {
+          "name": "Tank",
+          "cities": [
+            "Jandola",
+            "Tank"
+          ]
+        },
+        {
+          "name": "Torghar",
+          "cities": [
+            "Daur Maira",
+            "Judba",
+            "Khander"
+          ]
+        },
+        {
+          "name": "Upper Chitral",
+          "cities": [
+            "Mastuj",
+            "Mulkhow Torkhow"
+          ]
+        },
+        {
+          "name": "Upper Dir",
+          "cities": [
+            "Barawal",
+            "Dir",
+            "Kalkot",
+            "Sharingal"
+          ]
+        },
+        {
+          "name": "Upper Kohistan",
+          "cities": [
+            "Dassu",
+            "Harban Basha",
+            "Kandia",
+            "Seo"
+          ]
+        },
+        {
+          "name": "Upper South Waziristan",
+          "cities": [
+            "Ladha",
+            "Makin",
+            "Sararogha",
+            "Serwakai",
+            "Shaktoi",
+            "Tiarza"
+          ]
+        },
+        {
+          "name": "Upper Swat",
+          "cities": [
+            "Bahrain",
+            "Khwazakhela",
+            "Matta"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Balochistan",
+      "districts": [
+        {
+          "name": "Awaran",
+          "cities": [
+            "Awaran",
+            "Gishkaur",
+            "Jhal Jhao",
+            "Korak Jhao",
+            "Mashkai"
+          ]
+        },
+        {
+          "name": "Barkhan",
+          "cities": [
+            "Barkhan",
+            "Rara Sham"
+          ]
+        },
+        {
+          "name": "Barshore",
+          "cities": [
+            "Barshore",
+            "Toba Kakari"
+          ]
+        },
+        {
+          "name": "Chagai",
+          "cities": [
+            "Chagai",
+            "Dalbandin",
+            "Nokkundi",
+            "Taftan",
+            "Yakmach"
+          ]
+        },
+        {
+          "name": "Chaman",
+          "cities": [
+            "Chaman City",
+            "Chaman Saddar"
+          ]
+        },
+        {
+          "name": "Duki",
+          "cities": [
+            "Duki",
+            "Luni",
+            "Talao",
+            "Thal Chotiali"
+          ]
+        },
+        {
+          "name": "Gwadar",
+          "cities": [
+            "Gwadar",
+            "Jiwani",
+            "Ormara",
+            "Pasni",
+            "Suntsar"
+          ]
+        },
+        {
+          "name": "Harnai",
+          "cities": [
+            "Harnai",
+            "Khost",
+            "Shahrig"
+          ]
+        },
+        {
+          "name": "Hub",
+          "cities": [
+            "Dureji",
+            "Gadani",
+            "Hub",
+            "Sonmiani"
+          ]
+        },
+        {
+          "name": "Jaffarabad",
+          "cities": [
+            "Jhat Pat",
+            "Khanpur"
+          ]
+        },
+        {
+          "name": "Jhal Magsi",
+          "cities": [
+            "Gandawa",
+            "Jhal Magsi",
+            "Mirpur"
+          ]
+        },
+        {
+          "name": "Kachhi",
+          "cities": [
+            "Balanari",
+            "Bhag",
+            "Dhadar",
+            "Khattan",
+            "Mach",
+            "Sanni"
+          ]
+        },
+        {
+          "name": "Kalat",
+          "cities": [
+            "Gazg",
+            "Johan",
+            "Kalat",
+            "Mangochar"
+          ]
+        },
+        {
+          "name": "Kech",
+          "cities": [
+            "Balnigor",
+            "Buleda",
+            "Dasht",
+            "Hoshab",
+            "Mand",
+            "Tump",
+            "Turbat",
+            "Zamuran"
+          ]
+        },
+        {
+          "name": "Kharan",
+          "cities": [
+            "Kharan",
+            "Patkain",
+            "Sar Kharan",
+            "Tohumulk"
+          ]
+        },
+        {
+          "name": "Khuzdar",
+          "cities": [
+            "Aranji",
+            "Baghbana",
+            "Gresha",
+            "Karakh",
+            "Khuzdar",
+            "Moola",
+            "Zeedi"
+          ]
+        },
+        {
+          "name": "Killa Abdullah",
+          "cities": [
+            "Dobandi",
+            "Gulistan",
+            "Killa Abdullah"
+          ]
+        },
+        {
+          "name": "Killa Saifullah",
+          "cities": [
+            "Badini",
+            "Kan Mehtarzai",
+            "Killa Saifullah",
+            "Loiband",
+            "Muslim Bagh",
+            "Shinki"
+          ]
+        },
+        {
+          "name": "Kohlu",
+          "cities": [
+            "Grisani",
+            "Hosarhi",
+            "Jandran",
+            "Kahan",
+            "Kohlu",
+            "Mawand",
+            "Tamboo",
+            "Zarkuwana"
+          ]
+        },
+        {
+          "name": "Lasbela",
+          "cities": [
+            "Bela",
+            "Kanraj",
+            "Lakhra",
+            "Liari",
+            "Uthal"
+          ]
+        },
+        {
+          "name": "Loralai",
+          "cities": [
+            "Bori",
+            "Loralai",
+            "Mekhtar"
+          ]
+        },
+        {
+          "name": "Mastung",
+          "cities": [
+            "Dasht",
+            "Khad Kocha",
+            "Kirdgap",
+            "Mastung"
+          ]
+        },
+        {
+          "name": "Musakhel",
+          "cities": [
+            "Drug",
+            "Kingri",
+            "Musakhel",
+            "Tiyar Essot",
+            "Toisar",
+            "Zimri Plaseen"
+          ]
+        },
+        {
+          "name": "Nasirabad",
+          "cities": [
+            "Baba Kot",
+            "Chattar",
+            "Dera Murad Jamali",
+            "Landhi",
+            "Mir Hassan Khosa",
+            "Tamboo"
+          ]
+        },
+        {
+          "name": "North Dera Bugti",
+          "cities": [
+            "Phelawagh"
+          ]
+        },
+        {
+          "name": "Nushki",
+          "cities": [
+            "Dak",
+            "Nushki"
+          ]
+        },
+        {
+          "name": "Panjgur",
+          "cities": [
+            "Gichk",
+            "Gowargo",
+            "Jaheen Parome",
+            "Kag",
+            "Panjgur"
+          ]
+        },
+        {
+          "name": "Pishin",
+          "cities": [
+            "Bostan",
+            "Hurramzai",
+            "Karezat",
+            "Nana Sahib",
+            "Pishin",
+            "Saranan"
+          ]
+        },
+        {
+          "name": "Quetta East",
+          "cities": [
+            "Quetta City",
+            "Quetta Saddar",
+            "Sariab"
+          ]
+        },
+        {
+          "name": "Quetta West",
+          "cities": [
+            "Brewery",
+            "Kuchlak",
+            "Panjpai"
+          ]
+        },
+        {
+          "name": "Rakhni",
+          "cities": [
+            "Rakhni"
+          ]
+        },
+        {
+          "name": "Sherani",
+          "cities": [
+            "Mani Khawa",
+            "Sherani"
+          ]
+        },
+        {
+          "name": "Sibi",
+          "cities": [
+            "Kot Mandai",
+            "Lehri",
+            "Sangan",
+            "Sibi"
+          ]
+        },
+        {
+          "name": "Sohbatpur",
+          "cities": [
+            "Faridabad",
+            "Hair Din",
+            "Jia Khan",
+            "Manjhipur",
+            "Panhwar",
+            "Saeed Muhammad Kanrani",
+            "Sohbatpur"
+          ]
+        },
+        {
+          "name": "South Dera Bugti",
+          "cities": [
+            "Baiker",
+            "Dera Bugti",
+            "Loti",
+            "Malam",
+            "Pir Koh",
+            "Sangsillah",
+            "Sui"
+          ]
+        },
+        {
+          "name": "Surab",
+          "cities": [
+            "Dasht-e-Goran",
+            "Gidder",
+            "Shaheed Mehrabad Zehri",
+            "Surab",
+            "Zehri"
+          ]
+        },
+        {
+          "name": "Usta Mohammad",
+          "cities": [
+            "Gandakha",
+            "Usta Mohammad"
+          ]
+        },
+        {
+          "name": "Wadh",
+          "cities": [
+            "Nal",
+            "Ornach",
+            "Wadh"
+          ]
+        },
+        {
+          "name": "Washuk",
+          "cities": [
+            "Besima",
+            "Mashkhel",
+            "Nag",
+            "Shahgori",
+            "Washuk"
+          ]
+        },
+        {
+          "name": "Zhob",
+          "cities": [
+            "Ashwat",
+            "Kakar Khurasan",
+            "Kashatu",
+            "Murgha Kibzai",
+            "Sambaza",
+            "Zhob"
+          ]
+        },
+        {
+          "name": "Ziarat",
+          "cities": [
+            "Sinjawi",
+            "Ziarat"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Islamabad Capital Territory",
+      "districts": [
+        {
+          "name": "Islamabad",
+          "cities": [
+            "Islamabad Rural",
+            "Islamabad Urban"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gilgit-Baltistan",
+      "districts": [
+        {
+          "name": "Astore",
+          "cities": [
+            "Astore",
+            "Shounter"
+          ]
+        },
+        {
+          "name": "Darel",
+          "cities": [
+            "Darel"
+          ]
+        },
+        {
+          "name": "Diamer",
+          "cities": [
+            "Babusar",
+            "Chilas",
+            "Goharabad"
+          ]
+        },
+        {
+          "name": "Ghanche",
+          "cities": [
+            "Chorbat",
+            "Daghoni",
+            "Ghowari",
+            "Keris",
+            "Khaplu",
+            "Masherbrum"
+          ]
+        },
+        {
+          "name": "Ghizer",
+          "cities": [
+            "Ishkoman",
+            "Punial"
+          ]
+        },
+        {
+          "name": "Gilgit",
+          "cities": [
+            "Danyor",
+            "Gilgit",
+            "Juglot"
+          ]
+        },
+        {
+          "name": "Gupis-Yasin",
+          "cities": [
+            "Gupis",
+            "Phander",
+            "Yasin"
+          ]
+        },
+        {
+          "name": "Hunza",
+          "cities": [
+            "Aliabad",
+            "Gojal",
+            "Shinaki"
+          ]
+        },
+        {
+          "name": "Kharmang",
+          "cities": [
+            "Gultari",
+            "Kharmang"
+          ]
+        },
+        {
+          "name": "Nagar",
+          "cities": [
+            "Chalt",
+            "Nagar",
+            "Sikandarabad"
+          ]
+        },
+        {
+          "name": "Roundu",
+          "cities": [
+            "Roundu"
+          ]
+        },
+        {
+          "name": "Shigar",
+          "cities": [
+            "Gulabpur",
+            "Shigar",
+            "Tissar"
+          ]
+        },
+        {
+          "name": "Skardu",
+          "cities": [
+            "Gamba",
+            "Skardu"
+          ]
+        },
+        {
+          "name": "Tangir",
+          "cities": [
+            "Tangir"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Azad Jammu and Kashmir",
+      "districts": [
+        {
+          "name": "Bagh",
+          "cities": [
+            "Bagh",
+            "Dhirkot",
+            "Hari Ghel"
+          ]
+        },
+        {
+          "name": "Bhimber",
+          "cities": [
+            "Barnala",
+            "Bhimber",
+            "Samahni"
+          ]
+        },
+        {
+          "name": "Hattian Bala",
+          "cities": [
+            "Chikar",
+            "Hattian Bala",
+            "Leepa"
+          ]
+        },
+        {
+          "name": "Haveli",
+          "cities": [
+            "Haveli",
+            "Khurshidabad",
+            "Mumtazabad"
+          ]
+        },
+        {
+          "name": "Kotli",
+          "cities": [
+            "Charhoi",
+            "Dulliya Jattan",
+            "Fatehpur Thakiala",
+            "Khuiratta",
+            "Kotli",
+            "Sehnsa"
+          ]
+        },
+        {
+          "name": "Mirpur",
+          "cities": [
+            "Chakswari",
+            "Dadyal",
+            "Mirpur"
+          ]
+        },
+        {
+          "name": "Muzaffarabad",
+          "cities": [
+            "Garhi Dupatta",
+            "Muzaffarabad",
+            "Pattika"
+          ]
+        },
+        {
+          "name": "Neelum",
+          "cities": [
+            "Athmuqam",
+            "Sharda"
+          ]
+        },
+        {
+          "name": "Poonch",
+          "cities": [
+            "Abbaspur",
+            "Hajira",
+            "Rawalakot",
+            "Thorar"
+          ]
+        },
+        {
+          "name": "Sudhnoti",
+          "cities": [
+            "Baloch",
+            "Mong",
+            "Pallandri",
+            "Tarar Khal"
+          ]
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Balochistan / Rakhni: new district (Koh-e-Suleman Division) created by the 8 July 2026 notification out of Barkhan; its tehsils/sub-divisions were not found in published sources, so cities = [district name].",
+    "Balochistan / North Dera Bugti and South Dera Bugti: Dera Bugti was split (Upper/Lower, renamed North/South in July 2026). Assignment of the census-2023 Dera Bugti tehsils is unconfirmed: North = Phelawagh (Qadirabad) per Wikipedia only (Wikipedia also names Chief Ali Muhammad, Nabi Dad, Sar Loop - not cross-checked, omitted); all remaining census-2023 Dera Bugti tehsils were placed under South Dera Bugti.",
+    "Balochistan: the July 2026 notification renamed Sibi to 'Sevi'; the dataset keeps the familiar name 'Sibi'. Exact tehsil lists of the new Wadh, Barshore, Quetta East/West districts come from press reports (Dawn, Tribune, ARY, ProPakistani) of the notification, not the gazette itself.",
+    "Khyber Pakhtunkhwa / Allai and Central Dir: notified Jan 2023 (the Allai notification was reportedly suspended for a time); included because KP's reported total of 40 districts after the Jan 2026 Swat split only adds up with them. Central Dir tehsils per Wikipedia only; Upper Dir reduced accordingly.",
+    "Khyber Pakhtunkhwa / Upper Swat: officially called 'Bar Swat' in some reports (Dawn); named 'Upper Swat' here (APP, Wikipedia).",
+    "Islamabad Capital Territory: PBS 2023 reports a single 'Islamabad Tehsil'; the list uses its census Rural/Urban split as the city level.",
+    "Gilgit-Baltistan and Azad Jammu and Kashmir: not covered by PBS Census 2023 tables; districts/tehsils from OCHA/HDX COD-AB (2024) plus Wikipedia navboxes, not officially cross-checked.",
+    "Punjab / Lahore: Wikipedia lists 10 tehsils (incl. Iqbal Town, Lahore Saddar, Nishtar, Ravi, Wagah, consistent with Punjab's reported 156 tehsils); PBS Census 2023 had only 5 (Lahore Cantt, Lahore City, Model Town, Raiwind, Shalimar). Same applies to Gujrat (Jalalpur Jattan, Kunjah) and Taunsa (Wahova): newer tehsils taken from Wikipedia."
+  ]
+}

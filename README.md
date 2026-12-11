@@ -127,5 +127,3 @@ The locations list is built from the PBS 2023 Census district/tehsil tables, OCH
 ## Built during the hackathon
 
 All code in this repository was written during the hackathon (11–12 Dec 2026), with Claude Code as a coding assistant. No earlier code was reused. Open-source libraries are listed in `package.json`.
-# kaarigar
-# kaarigar

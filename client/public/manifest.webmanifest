@@ -1,0 +1,9 @@
+{
+  "name": "Kaarigar — handymen at your price",
+  "short_name": "Kaarigar",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F3EC",
+  "theme_color": "#16130F",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

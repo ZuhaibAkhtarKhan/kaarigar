@@ -1,0 +1,28 @@
+{
+  "name": "kaarigar",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Kaarigar \u2014 post a chore, name your price, nearby handymen accept or counter. Built for AWSome Build Hackathon 1.0.",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c yellow,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w client",
+    "check:gemini": "npm run check:gemini -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  },
+  "overrides": {
+    "ws": "^8.22.3"
+  },
+  "allowScripts": {
+    "@firebase/util": false,
+    "protobufjs": false,
+    "tesseract.js": false
+  }
+}
