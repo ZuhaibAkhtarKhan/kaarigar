@@ -25,6 +25,18 @@ export const typedText = (s: string | null | undefined) => (s && /[\u0600-\u06FF
 /** "1 job", "3 jobs" (Urdu uses one word for both). */
 export const jobsWord = (n: number, t: T) => (n === 1 ? t('job', 'job', 'کام') : t('jobs', 'jobs', 'کام'));
 
+/** How the customer paid, as the handyman recorded it. */
+export function paidWith(method: string | null | undefined, t: T) {
+  switch (method) {
+    case 'cash': return t('Cash', 'Cash', 'نقد');
+    case 'jazzcash': return 'JazzCash';
+    case 'easypaisa': return 'Easypaisa';
+    case 'bank': return t('Bank transfer', 'Bank transfer', 'بینک ٹرانسفر');
+    case 'other': return t('Other', 'Other', 'دیگر');
+    default: return method ?? '';
+  }
+}
+
 export function statusLabel(s: JobStatus, t: T) {
   const map: Record<JobStatus, [string, string, string]> = {
     open: ['Finding handymen', 'Kaarigar dhoond rahe hain', 'کاریگر ڈھونڈ رہے ہیں'],

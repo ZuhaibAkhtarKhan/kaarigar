@@ -3,7 +3,7 @@ import {
   ACTIVE_STATUSES, all, get, logEvent, newId, now, run, tx,
   type ExtraRow, type JobRow, type OfferRow, type ProRow, type UserRow,
 } from '../db.ts';
-import { categoryByKey, taskByKey } from '../catalog.ts';
+import { categoryByKey, proCovers, taskByKey } from '../catalog.ts';
 import { bad, conflict, forbidden, notFound } from '../errors.ts';
 import { distanceKm } from '../geo.ts';
 import { fairPrice } from './pricing.ts';
@@ -170,7 +170,7 @@ export function makeOffer(pro: UserRow, jobId: string, input: { price: number; e
   if (!profile.cnic_verified) throw forbidden('Your CNIC must be verified before you can send offers');
   if (job.status !== 'open') throw conflict('This request is no longer open');
   if (!profile.online) throw conflict('Go online to send offers');
-  if (!(JSON.parse(profile.skills) as string[]).includes(job.category)) throw forbidden('This job is outside your skills');
+  if (!proCovers(profile, job)) throw forbidden('This job is outside your skills');
   if (pro.lat != null && pro.lng != null && distanceKm(pro.lat, pro.lng, job.lat, job.lng) > profile.radius_km * 1.5) {
     throw forbidden('This job is outside your area');
   }
@@ -259,7 +259,9 @@ export function completeJob(pro: UserRow, jobId: string) {
   notifyJob(jobId, 'completed');
 }
 
-export function markPaid(pro: UserRow, jobId: string, method: 'cash' | 'jazzcash' | 'easypaisa' | 'bank') {
+export const PAYMENT_METHODS = ['cash', 'jazzcash', 'easypaisa', 'bank', 'other'] as const;
+
+export function markPaid(pro: UserRow, jobId: string, method: (typeof PAYMENT_METHODS)[number]) {
   const job = getJob(jobId);
   if (job.pro_id !== pro.id) throw forbidden();
   if (job.status !== 'completed') throw conflict('Finish the job first');

@@ -6,6 +6,7 @@ import { useApp, useCategory, useT, useText3 } from '../lib/app';
 import type { PublicPro, Review } from '../lib/types';
 import { timeAgo, typedText } from '../lib/util';
 import { Avatar, Button, Card, DemoDataBadge, LangSwitch, SectionTitle, Spinner, Stars } from '../components/ui';
+import { tradeTasks } from '../components/SkillPicker';
 
 /** The handyman's shareable page: what a customer sees when the link arrives on WhatsApp. */
 export default function PublicProfile() {
@@ -48,8 +49,20 @@ export default function PublicProfile() {
       </div>
       <div className="px-4">
         <Card className="mt-4">
-          <div className="flex flex-wrap gap-2">
-            {pro.skills.map((s) => <span key={s} className="rounded-full bg-paper px-3 py-1.5 text-sm font-bold">{cat(s)?.icon} {text3(cat(s)?.name)}</span>)}
+          <div className="space-y-3">
+            {pro.skills.map((s) => {
+              const c = cat(s);
+              if (!c) return null;
+              return (
+                <div key={s} className="flex items-start gap-3">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-paper text-xl">{c.icon}</span>
+                  <div className="min-w-0 flex-1">
+                    <p className="urdu-adjust text-sm font-extrabold">{text3(c.name)}</p>
+                    <p className="urdu-adjust text-xs leading-relaxed text-muted">{tradeTasks(c, pro.tasks ?? []).map((k) => text3(k.name)).join(' · ')}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
           {pro.bio && <p dir="auto" className={`mt-3 text-start text-sm text-ink-2 ${typedText(pro.bio)}`}>{pro.bio}</p>}
           {pro.cnicVerified && <p className="mt-3 flex items-center gap-1.5 text-sm font-bold text-sky"><ShieldCheck className="h-4 w-4" />{t('CNIC verified by Kaarigar', 'Kaarigar ne CNIC verify kiya', 'کاریگر نے شناختی کارڈ کی تصدیق کی')}</p>}

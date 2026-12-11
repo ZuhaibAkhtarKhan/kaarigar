@@ -22,7 +22,7 @@ Kaarigar works like inDrive, adapted for home repairs:
 | For the customer | For the handyman (the micro-business) |
 |---|---|
 | Sign in with their **mobile number** | Sign in with their number, then **verify their CNIC** before they see any job: **photograph the card and the form fills itself** |
-| Describe the job by typing, **speaking** (Urdu, Roman Urdu or English), **taking a photo or recording a short video**; Google Gemini fills in the trade and task | **Leads** pushed to the phone, filtered by skill and travel radius, with a ring and vibration; the customer's video **plays right in the request card**, and a tap on the customer shows **their rating, reviews and cancellations** |
+| Describe the job by typing, **speaking** (Urdu, Roman Urdu or English), **taking a photo or recording a short video**; Google Gemini fills in the trade and task | **Leads** pushed to the phone, filtered by **the jobs they take** (a trade such as Electrician, then the tasks they tick inside it) and travel radius, with a ring and vibration; the customer's video **plays right in the request card**, and a tap on the customer shows **their rating, reviews and cancellations** |
 | A **Pakistan-wide address**: province → district → city/tehsil → mohalla, house, landmark → a map pin dragged to the exact gate | **Accept** with one tap or **counter-offer** (+100 / +200 / +500) |
 | See a **fair-price band** before naming a price | **Read-aloud** job cards and Urdu UI for handymen who read slowly |
 | Live offers with rating, jobs done, **verified CNIC badge**, distance and arrival time; tap a handyman to see **their profile and reviews** | Big one-step-at-a-time buttons: on my way → arrived → start work → done |

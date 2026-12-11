@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
-import { CheckCircle2, MapPin, MessageCircle, Navigation, Phone, PlusCircle } from 'lucide-react';
+import { Banknote, CheckCircle2, Ellipsis, Landmark, MapPin, MessageCircle, Navigation, Phone, PlusCircle } from 'lucide-react';
 import { post } from '../../lib/api';
 import { useApp, useCategory, useResource, useT, useText3 } from '../../lib/app';
 import type { JobCard, JobDetail } from '../../lib/types';
-import { ding, rs, timingLabel, typedText, whatsappLink } from '../../lib/util';
+import { ding, paidWith, rs, timingLabel, typedText, whatsappLink } from '../../lib/util';
 import { AvatarLink, Button, Card, JobHeader, PriceStepper, SectionTitle, Sheet, Spinner, StarPicker, Stars, VerdictPill } from '../../components/ui';
 import { Chat, JobMap, PhotoPicker, Progress, SpeakButton, Timeline, directionsLink } from '../../components/job';
 import { JobVideo } from '../../components/video';
@@ -257,10 +257,13 @@ function CancelSheet({ open, onClose, onCancel, busy }: { open: boolean; onClose
 function ProCompleted({ job, act, busy }: { job: JobDetail; act: (fn: () => Promise<unknown>, ok?: string) => Promise<void>; busy: boolean }) {
   const t = useT();
   const [stars, setStars] = useState(5);
-  const methods: { k: string; label: string; cls: string }[] = [
-    { k: 'cash', label: t('Cash', 'Cash', 'نقد'), cls: 'bg-ink text-white' },
-    { k: 'jazzcash', label: 'JazzCash', cls: 'bg-[#E21B22] text-white' },
-    { k: 'easypaisa', label: 'Easypaisa', cls: 'bg-[#1DB954] text-white' },
+  // Three on the first row, two wider ones on the second (a 6-column grid).
+  const methods: { k: string; label: ReactNode; cls: string }[] = [
+    { k: 'cash', label: <><Banknote className="h-4 w-4" />{t('Cash', 'Cash', 'نقد')}</>, cls: 'col-span-2 bg-ink text-white' },
+    { k: 'jazzcash', label: 'JazzCash', cls: 'col-span-2 bg-[#E21B22] text-white' },
+    { k: 'easypaisa', label: 'Easypaisa', cls: 'col-span-2 bg-[#1DB954] text-white' },
+    { k: 'bank', label: <><Landmark className="h-4 w-4" />{t('Bank', 'Bank', 'بینک')}</>, cls: 'col-span-3 bg-sky text-white' },
+    { k: 'other', label: <><Ellipsis className="h-4 w-4" />{t('Others', 'Others', 'دیگر')}</>, cls: 'col-span-3 border-2 border-line bg-card text-ink' },
   ];
   return (
     <>
@@ -268,14 +271,14 @@ function ProCompleted({ job, act, busy }: { job: JobDetail; act: (fn: () => Prom
         <p className="text-sm font-bold text-muted">{t('You earned', 'Aap ki kamai', 'آپ کی کمائی')}</p>
         <p className="num text-4xl font-extrabold text-money">{rs(job.finalAmount)}</p>
         {job.paidAt
-          ? <p className="mt-2 text-sm font-bold text-money">✓ {t('Payment received', 'Payment mil gayi', 'ادائیگی مل گئی')} ({job.paymentMethod})</p>
+          ? <p className="mt-2 text-sm font-bold text-money">✓ {t('Payment received', 'Payment mil gayi', 'ادائیگی مل گئی')} ({paidWith(job.paymentMethod, t)})</p>
           : (
             <>
               <p className="mt-3 text-sm font-bold">{t('How did the customer pay?', 'Customer ne kaise payment ki?', 'گاہک نے کیسے ادائیگی کی؟')}</p>
-              <div className="mt-2 grid grid-cols-3 gap-2">
+              <div className="mt-2 grid grid-cols-6 gap-2">
                 {methods.map((m) => (
                   <button key={m.k} disabled={busy} onClick={() => act(() => post(`/jobs/${job.id}/paid`, { method: m.k }), t('Saved in your earnings', 'Kamai mein save', 'کمائی میں محفوظ'))}
-                    className={`h-12 rounded-2xl text-sm font-extrabold disabled:opacity-50 ${m.cls}`}>{m.label}</button>
+                    className={`flex h-12 items-center justify-center gap-1.5 rounded-2xl text-sm font-extrabold disabled:opacity-50 ${m.cls}`}>{m.label}</button>
                 ))}
               </div>
             </>

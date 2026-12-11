@@ -1,6 +1,7 @@
 import type { Server as HttpServer } from 'node:http';
 import { Server } from 'socket.io';
 import { verifyToken } from './auth.ts';
+import { proCovers } from './catalog.ts';
 import { all, get, type JobRow, type ProRow, type UserRow } from './db.ts';
 import { distanceKm } from './geo.ts';
 
@@ -38,17 +39,16 @@ export function notifyJob(jobId: string, kind: string, extra: Record<string, unk
 }
 
 /** Handymen whose skills and service radius cover this job. */
-export function matchingPros(job: Pick<JobRow, 'category' | 'lat' | 'lng'>, opts: { onlineOnly?: boolean } = {}) {
+export function matchingPros(job: Pick<JobRow, 'category' | 'task_key' | 'lat' | 'lng'>, opts: { onlineOnly?: boolean } = {}) {
   const rows = all<ProRow & Pick<UserRow, 'lat' | 'lng' | 'name'>>(
     `SELECT p.*, u.lat, u.lng, u.name FROM pro_profiles p JOIN users u ON u.id = p.user_id WHERE p.cnic_verified = 1 ${opts.onlineOnly ? 'AND p.online = 1' : ''}`,
   );
   return rows.filter((p) => {
-    const skills = JSON.parse(p.skills) as string[];
-    if (!skills.includes(job.category) || p.lat == null || p.lng == null) return false;
+    if (!proCovers(p, job) || p.lat == null || p.lng == null) return false;
     return distanceKm(p.lat, p.lng, job.lat, job.lng) <= p.radius_km;
   });
 }
 
-export function notifyFeed(job: Pick<JobRow, 'id' | 'category' | 'lat' | 'lng'>, kind: 'new' | 'updated' | 'closed') {
+export function notifyFeed(job: Pick<JobRow, 'id' | 'category' | 'task_key' | 'lat' | 'lng'>, kind: 'new' | 'updated' | 'closed') {
   notifyUsers(matchingPros(job).map((p) => p.user_id), 'feed:changed', { jobId: job.id, kind });
 }

@@ -4,7 +4,7 @@ import { Clock, MapPin, MessageCircle, Phone, RotateCcw, ShieldCheck, TrendingUp
 import { post } from '../../lib/api';
 import { useApp, useCategory, useResource, useT, useText3 } from '../../lib/app';
 import type { JobDetail, Offer } from '../../lib/types';
-import { ding, jobsWord, minutesLeft, rs, round50, timingLabel, typedText, whatsappLink } from '../../lib/util';
+import { ding, jobsWord, minutesLeft, paidWith, rs, round50, timingLabel, typedText, whatsappLink } from '../../lib/util';
 import { AvatarLink, Button, Card, JobHeader, ProLine, SectionTitle, Sheet, Spinner, StarPicker, Stars } from '../../components/ui';
 import { Chat, JobMap, Progress, Timeline } from '../../components/job';
 import { JobVideo } from '../../components/video';
@@ -85,7 +85,7 @@ export default function CustomerJobPage() {
             <Card>
               <Row k={t('Agreed price', 'Tay shuda qeemat', 'طے شدہ قیمت')} v={rs(job.agreedPrice)} />
               {job.extrasTotal > 0 && <div className="mt-1"><Row k={t('Approved extras', 'Manzoor extras', 'منظور شدہ اضافی')} v={`+ ${rs(job.extrasTotal)}`} /></div>}
-              <p className="mt-2 text-xs text-muted">{t('Pay after the work is done: cash, JazzCash or Easypaisa.', 'Kaam ke baad payment: cash, JazzCash ya Easypaisa.', 'کام کے بعد ادائیگی: کیش، جاز کیش یا ایزی پیسہ۔')}</p>
+              <p className="mt-2 text-xs text-muted">{t('Pay after the work is done: cash, JazzCash, Easypaisa or bank transfer.', 'Kaam ke baad payment: cash, JazzCash, Easypaisa ya bank transfer.', 'کام کے بعد ادائیگی: کیش، جاز کیش، ایزی پیسہ یا بینک ٹرانسفر۔')}</p>
             </Card>
             <SectionTitle>{t('Chat', 'Chat', 'چیٹ')}</SectionTitle>
             <Card><Chat job={job} role="customer" /></Card>
@@ -325,7 +325,9 @@ function CompletedState({ job, act, busy }: { job: JobDetail; act: (fn: () => Pr
           <Row k={t('Total', 'Kul', 'کل')} v={rs(job.finalAmount)} strong />
           <p className="pt-1 text-xs text-muted">
             {job.paidAt
-              ? t(`Paid by ${job.paymentMethod}`, `${job.paymentMethod} se ada`, `${job.paymentMethod} سے ادا`)
+              ? job.paymentMethod === 'other'
+                ? t('Paid another way', 'Kisi aur tareeqay se ada', 'کسی اور طریقے سے ادا')
+                : t(`Paid by ${paidWith(job.paymentMethod, t)}`, `${paidWith(job.paymentMethod, t)} se ada`, `${paidWith(job.paymentMethod, t)} سے ادا`)
               : t('Waiting for the handyman to confirm payment', 'Kaarigar payment confirm karega', 'کاریگر ادائیگی کی تصدیق کرے گا')}
           </p>
         </div>

@@ -2,16 +2,16 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { ArrowLeft, Hammer, Home, ShieldCheck, Wrench } from 'lucide-react';
 import { post } from '../lib/api';
-import { useApp, useT, useText3 } from '../lib/app';
+import { useApp, useT } from '../lib/app';
 import { getConfig, openSignIn, sendCode, type AuthResult } from '../lib/phoneAuth';
 import type { Me, Role } from '../lib/types';
 import { Button, LangSwitch } from '../components/ui';
 import { AddressPicker, addressComplete, emptyAddress, type AddressDraft } from '../components/AddressPicker';
+import { SkillPicker, type SkillSet } from '../components/SkillPicker';
 
 export default function Login() {
   const t = useT();
-  const text3 = useText3();
-  const { signIn, toast, catalog, lang } = useApp();
+  const { signIn, toast, lang } = useApp();
   const nav = useNavigate();
   const [step, setStep] = useState<'phone' | 'code' | 'profile'>('phone');
   const [phone, setPhone] = useState('');
@@ -21,7 +21,7 @@ export default function Login() {
   const [ticket, setTicket] = useState('');
   const [role, setRole] = useState<Role | null>(null);
   const [name, setName] = useState('');
-  const [skills, setSkills] = useState<string[]>([]);
+  const [skills, setSkills] = useState<SkillSet>({ skills: [], tasks: [] });
   const [address, setAddress] = useState<AddressDraft>(emptyAddress());
   const [resendIn, setResendIn] = useState(0);
   const confirmRef = useRef<((code: string) => Promise<AuthResult>) | null>(null);
@@ -101,7 +101,7 @@ export default function Login() {
     if (!addressComplete(address)) return;
     setBusy(true);
     try {
-      const r = await post<{ token: string; user: Me }>('/auth/register', { ticket, name, role, lang, skills, address });
+      const r = await post<{ token: string; user: Me }>('/auth/register', { ticket, name, role, lang, skills: skills.skills, tasks: skills.tasks, address });
       done(r.token, r.user);
     } catch (e) {
       toast((e as Error).message, 'bad');
@@ -200,18 +200,13 @@ export default function Login() {
             </div>
             {role === 'pro' && (
               <div>
-                <p className="mb-2 text-sm font-bold text-ink-2">{t('What work do you do?', 'Aap kya kaam karte hain?', 'آپ کیا کام کرتے ہیں؟')}</p>
-                <div className="grid grid-cols-2 gap-2">
-                  {catalog?.categories.map((c) => {
-                    const on = skills.includes(c.key);
-                    return (
-                      <button key={c.key} onClick={() => setSkills(on ? skills.filter((s) => s !== c.key) : [...skills, c.key])}
-                        className={`flex items-center gap-2 rounded-2xl border-2 p-3 text-start text-sm font-bold ${on ? 'border-ink bg-ink text-white' : 'border-line bg-card'}`}>
-                        <span className="text-xl">{c.icon}</span> {text3(c.name)}
-                      </button>
-                    );
-                  })}
-                </div>
+                <p className="text-sm font-bold text-ink-2">{t('What work do you do?', 'Aap kya kaam karte hain?', 'آپ کیا کام کرتے ہیں؟')}</p>
+                <p className="urdu-adjust mb-2 mt-0.5 text-xs text-muted">
+                  {t('Pick your trade, then the jobs you take in it. You only get requests for those jobs.',
+                    'Apna hunar chunein, phir us ke woh kaam jo aap karte hain. Requests sirf unhi kaamon ki aayengi.',
+                    'اپنا ہنر چنیں، پھر اس کے وہ کام جو آپ کرتے ہیں۔ درخواستیں صرف انہی کاموں کی آئیں گی۔')}
+                </p>
+                <SkillPicker value={skills} onChange={setSkills} />
               </div>
             )}
             {role && (
@@ -229,7 +224,7 @@ export default function Login() {
                   'اگلا قدم: اپنا شناختی کارڈ تصدیق کریں۔ منظوری کے بعد درخواستیں نظر آئیں گی۔')}
               </p>
             )}
-            <Button className="w-full" size="lg" loading={busy} disabled={!role || name.trim().length < 2 || (role === 'pro' && !skills.length) || !addressComplete(address)}
+            <Button className="w-full" size="lg" loading={busy} disabled={!role || name.trim().length < 2 || (role === 'pro' && !skills.skills.length) || !addressComplete(address)}
               onClick={register}>
               {t('Create account', 'Account banayein', 'اکاؤنٹ بنائیں')}
             </Button>

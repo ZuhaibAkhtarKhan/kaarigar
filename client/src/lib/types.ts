@@ -52,14 +52,15 @@ export interface Me {
   address: Address | null; area: string;
   lat: number | null; lng: number | null; rating: number; ratingCount: number;
   pro: null | {
-    skills: string[]; bio: string; experienceYears: number; radiusKm: number; online: boolean;
+    /** Trades, and the jobs ticked inside them. A trade with none listed in tasks covers all of its jobs. */
+    skills: string[]; tasks: string[]; bio: string; experienceYears: number; radiusKm: number; online: boolean;
     cnicVerified: boolean; verification: VerificationStatus | null; jobsDone: number; cancellations: number;
   };
 }
 
 export interface PublicPro {
   id: string; name: string; area: string | null; rating: number; ratingCount: number; jobsDone: number;
-  experienceYears: number; cnicVerified: boolean; skills: string[]; bio: string;
+  experienceYears: number; cnicVerified: boolean; skills: string[]; tasks: string[]; bio: string;
   isDemoData: boolean; memberSince: number; phone?: string | null;
 }
 

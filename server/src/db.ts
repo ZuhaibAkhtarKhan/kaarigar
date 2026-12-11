@@ -29,6 +29,8 @@ CREATE TABLE IF NOT EXISTS users (
 CREATE TABLE IF NOT EXISTS pro_profiles (
   user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
   skills TEXT NOT NULL DEFAULT '[]',
+  -- Jobs ticked inside those trades. A trade with none ticked covers all of its jobs.
+  tasks TEXT NOT NULL DEFAULT '[]',
   bio TEXT NOT NULL DEFAULT '',
   experience_years INTEGER NOT NULL DEFAULT 1,
   radius_km REAL NOT NULL DEFAULT 10,
@@ -179,6 +181,7 @@ function addColumns(table: string, columns: Record<string, string>) {
   }
 }
 addColumns('jobs', { video_url: 'TEXT', video_poster_url: 'TEXT' });
+addColumns('pro_profiles', { tasks: "TEXT NOT NULL DEFAULT '[]'" });
 
 type Params = Record<string, SQLInputValue> | SQLInputValue[];
 
@@ -224,7 +227,7 @@ export interface UserRow {
   rating_avg: number; rating_count: number; is_demo_data: number; created_at: number;
 }
 export interface ProRow {
-  user_id: string; skills: string; bio: string; experience_years: number; radius_km: number;
+  user_id: string; skills: string; tasks: string; bio: string; experience_years: number; radius_km: number;
   online: number; cnic_verified: number; jobs_done: number; cancellations: number;
 }
 export interface JobRow {

@@ -19,6 +19,7 @@ export function publicPro(userId: string) {
     experienceYears: p.experience_years,
     cnicVerified: Boolean(p.cnic_verified),
     skills: JSON.parse(p.skills) as string[],
+    tasks: JSON.parse(p.tasks) as string[],
     bio: p.bio,
     isDemoData: Boolean(u.is_demo_data),
     memberSince: u.created_at,
@@ -195,6 +196,7 @@ export function meView(u: UserRow) {
     pro: pro
       ? {
         skills: JSON.parse(pro.skills) as string[],
+        tasks: JSON.parse(pro.tasks) as string[],
         bio: pro.bio,
         experienceYears: pro.experience_years,
         radiusKm: pro.radius_km,

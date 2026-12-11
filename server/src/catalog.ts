@@ -116,6 +116,31 @@ export const CATEGORIES: Category[] = [
 ];
 
 export const categoryByKey = (k: string) => CATEGORIES.find((c) => c.key === k);
+
+/**
+ * A handyman's trades, and the jobs they take inside each trade. Only part of
+ * a trade is stored as task keys; a trade with none stored covers all of its
+ * jobs, which is also how profiles made before job picking behave.
+ */
+export function cleanSkills(skillsIn: string[], tasksIn: string[] = []) {
+  const skills = [...new Set(skillsIn)].filter((s) => categoryByKey(s));
+  const tasks: string[] = [];
+  for (const s of skills) {
+    const inTrade = categoryByKey(s)!.tasks.map((t) => t.key);
+    const picked = inTrade.filter((k) => tasksIn.includes(k));
+    if (picked.length < inTrade.length) tasks.push(...picked);
+  }
+  return { skills, tasks };
+}
+
+/** Does this handyman take this job? A request with no specific job goes to everyone in the trade. */
+export function proCovers(p: { skills: string; tasks: string }, job: { category: string; task_key: string | null }) {
+  if (!(JSON.parse(p.skills) as string[]).includes(job.category)) return false;
+  if (!job.task_key) return true;
+  const inTrade = (JSON.parse(p.tasks) as string[]).filter((k) => taskByKey(k)?.category.key === job.category);
+  return inTrade.length === 0 || inTrade.includes(job.task_key);
+}
+
 export const taskByKey = (k: string | null | undefined) => {
   if (!k) return undefined;
   for (const c of CATEGORIES) {

@@ -43,12 +43,12 @@
                                │
                     "Job done" (blocked while an extra is pending)
                                ▼
-                          COMPLETED ── payment recorded (cash / JazzCash / Easypaisa)
+                          COMPLETED ── payment recorded (cash / JazzCash / Easypaisa / bank / other)
                                        both sides rate each other
 ```
 
 Guards enforced in [services/jobs.ts](../server/src/services/jobs.ts):
-- A handyman can offer only when **CNIC-verified**, online, skilled in the trade and within 1.5× their travel radius.
+- A handyman can offer only when **CNIC-verified**, online, takes the job and is within 1.5× their travel radius. "Takes the job" means the trade is in their skills and, if they ticked only some of that trade's tasks, the request's task is one of them. A request with no specific task goes to everyone in the trade. The same rule picks whose feed and phone a request reaches ([catalog.ts](../server/src/catalog.ts) `proCovers`).
 - Offers must be between Rs 100 and 3× the customer's price. Customer offers below 40% of the fair minimum are refused, with the fair band shown.
 - A handyman with an active job cannot be hired again until it is finished.
 - Hiring runs in a transaction: one offer accepted, the others expired.

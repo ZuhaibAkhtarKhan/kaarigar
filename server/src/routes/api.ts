@@ -6,7 +6,7 @@ import multer from 'multer';
 import { z } from 'zod';
 import { config } from '../config.ts';
 import { all, get, newId, now, run, tx, ACTIVE_STATUSES, type JobRow, type ProRow, type UserRow } from '../db.ts';
-import { CATEGORIES, categoryByKey, taskByKey } from '../catalog.ts';
+import { CATEGORIES, categoryByKey, cleanSkills, proCovers, taskByKey } from '../catalog.ts';
 import {
   checkDevCode, issueToken, normalisePhone, phoneFromFirebase, requireAdmin, requireAuth, requireRole, sendDevCode, type AuthedRequest,
 } from '../auth.ts';
@@ -174,13 +174,14 @@ api.post('/auth/register', (req, res) => {
     role: z.enum(['customer', 'pro']),
     lang: lang.default('roman'),
     skills: z.array(z.string()).optional(),
+    tasks: z.array(z.string()).optional(),
     address: addressSchema,
   }), req.body);
   const phone = readTicket(body.ticket);
   if (!phone) throw bad('Your verification expired. Please verify your number again.');
   checkAddress(body.address);
   if (get('SELECT 1 FROM users WHERE phone = ?', [phone])) throw conflict('This number already has an account. Please log in.');
-  const skills = (body.skills ?? []).filter((s) => categoryByKey(s));
+  const { skills, tasks } = cleanSkills(body.skills ?? [], body.tasks);
   if (body.role === 'pro' && skills.length === 0) throw bad('Pick at least one skill');
   const a = body.address;
   const id = newId('usr');
@@ -189,7 +190,7 @@ api.post('/auth/register', (req, res) => {
          VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
       [id, phone, body.name, body.role, body.lang, a.province, a.district, a.city, a.locality, a.addressLine, a.landmark, a.lat, a.lng, now()]);
     // Handymen start offline and unverified: they must pass the CNIC check first.
-    if (body.role === 'pro') run('INSERT INTO pro_profiles (user_id, skills, online) VALUES (?,?,0)', [id, JSON.stringify(skills)]);
+    if (body.role === 'pro') run('INSERT INTO pro_profiles (user_id, skills, tasks, online) VALUES (?,?,?,0)', [id, JSON.stringify(skills), JSON.stringify(tasks)]);
   });
   const user = get<UserRow>('SELECT * FROM users WHERE id = ?', [id])!;
   res.status(201).json({ token: issueToken(user.id), user: meView(user) });
@@ -243,7 +244,8 @@ api.patch('/me', (req, res) => {
 
 api.patch('/me/pro', requireRole('pro'), (req, res) => {
   const body = parse(z.object({
-    skills: z.array(z.string()).min(1).optional(),
+    skills: z.array(z.string()).optional(),
+    tasks: z.array(z.string()).optional(),
     bio: z.string().max(300).optional(),
     experienceYears: z.number().int().min(0).max(60).optional(),
     radiusKm: z.number().min(1).max(50).optional(),
@@ -251,11 +253,11 @@ api.patch('/me/pro', requireRole('pro'), (req, res) => {
   }), req.body);
   const u = me(req);
   const p = get<ProRow>('SELECT * FROM pro_profiles WHERE user_id = ?', [u.id])!;
-  const skills = body.skills?.filter((s) => categoryByKey(s));
-  if (body.skills && !skills?.length) throw bad('Pick at least one skill');
+  const { skills, tasks } = cleanSkills(body.skills ?? JSON.parse(p.skills), body.tasks ?? JSON.parse(p.tasks));
+  if ((body.skills || body.tasks) && !skills.length) throw bad('Pick at least one skill');
   if (body.online && !p.cnic_verified) throw conflict('Your CNIC must be verified before you can go online');
-  run('UPDATE pro_profiles SET skills = ?, bio = ?, experience_years = ?, radius_km = ?, online = ? WHERE user_id = ?', [
-    skills ? JSON.stringify(skills) : p.skills, body.bio ?? p.bio, body.experienceYears ?? p.experience_years,
+  run('UPDATE pro_profiles SET skills = ?, tasks = ?, bio = ?, experience_years = ?, radius_km = ?, online = ? WHERE user_id = ?', [
+    JSON.stringify(skills), JSON.stringify(tasks), body.bio ?? p.bio, body.experienceYears ?? p.experience_years,
     body.radiusKm ?? p.radius_km, body.online === undefined ? p.online : Number(body.online), u.id,
   ]);
   res.json(meView(u));
@@ -522,7 +524,7 @@ api.get('/jobs/feed', requireRole('pro'), (req, res) => {
   }
   const open = all<JobRow>(`SELECT * FROM jobs WHERE status = 'open' ORDER BY created_at DESC LIMIT 300`);
   const feed = open
-    .filter((j) => skills.includes(j.category) && j.customer_id !== u.id)
+    .filter((j) => proCovers(p, j) && j.customer_id !== u.id)
     .filter((j) => u.lat == null || u.lng == null || distanceKm(u.lat, u.lng, j.lat, j.lng) <= p.radius_km)
     .map((j) => jobCard(j, u))
     .filter((c) => c.myOffer?.status !== 'declined');
@@ -589,7 +591,7 @@ api.post('/jobs/:id/complete', requireRole('pro'), (req, res) => {
   res.json(ok);
 });
 api.post('/jobs/:id/paid', requireRole('pro'), (req, res) => {
-  jobs.markPaid(me(req), id(req), parse(z.object({ method: z.enum(['cash', 'jazzcash', 'easypaisa', 'bank']) }), req.body).method);
+  jobs.markPaid(me(req), id(req), parse(z.object({ method: z.enum(jobs.PAYMENT_METHODS) }), req.body).method);
   res.json(ok);
 });
 api.post('/jobs/:id/review', (req, res) => {

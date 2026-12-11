@@ -2,20 +2,20 @@ import { useEffect, useState } from 'react';
 import { BadgeCheck, ChevronRight, Clock, LogOut, Server, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router';
 import { api } from '../lib/api';
-import { useApp, useT, useText3 } from '../lib/app';
+import { useApp, useT } from '../lib/app';
 import type { Me } from '../lib/types';
 import { Avatar, Button, Card, LangSwitch, SectionTitle, Stars } from '../components/ui';
 import { AddressPicker, addressComplete, emptyAddress, type AddressDraft } from '../components/AddressPicker';
+import { SkillPicker, type SkillSet } from '../components/SkillPicker';
 
 interface Health { storage: 's3' | 'local'; phoneAuth: 'firebase' | 'dev' | 'open' | 'off'; ai: 'gemini' | 'off'; aiModel: string | null }
 
 export default function Profile() {
   const t = useT();
-  const text3 = useText3();
-  const { me, setMe, signOut, catalog, toast } = useApp();
+  const { me, setMe, signOut, toast } = useApp();
   const [name, setName] = useState(me?.name ?? '');
   const [address, setAddress] = useState<AddressDraft>(() => emptyAddress(me?.address));
-  const [skills, setSkills] = useState<string[]>(me?.pro?.skills ?? []);
+  const [skills, setSkills] = useState<SkillSet>({ skills: me?.pro?.skills ?? [], tasks: me?.pro?.tasks ?? [] });
   const [radius, setRadius] = useState(me?.pro?.radiusKm ?? 12);
   const [bio, setBio] = useState(me?.pro?.bio ?? '');
   const [busy, setBusy] = useState(false);
@@ -24,10 +24,14 @@ export default function Profile() {
   if (!me) return null;
 
   const save = async () => {
+    if (me.role === 'pro' && !skills.skills.length) {
+      toast(t('Pick at least one trade', 'Kam az kam aik hunar chunein', 'کم از کم ایک ہنر چنیں'), 'bad');
+      return;
+    }
     setBusy(true);
     try {
       let updated = await api<Me>('/me', { method: 'PATCH', body: { name: name !== me.name ? name : undefined, address: addressComplete(address) ? address : undefined } });
-      if (me.role === 'pro') updated = await api<Me>('/me/pro', { method: 'PATCH', body: { skills, radiusKm: radius, bio } });
+      if (me.role === 'pro') updated = await api<Me>('/me/pro', { method: 'PATCH', body: { skills: skills.skills, tasks: skills.tasks, radiusKm: radius, bio } });
       setMe(updated);
       toast(t('Saved', 'Save ho gaya', 'محفوظ ہو گیا'), 'good');
     } catch (e) {
@@ -90,18 +94,9 @@ export default function Profile() {
         {me.role === 'pro' && (
           <>
             <div>
-              <p className="mb-2 text-sm font-bold text-ink-2">{t('Skills', 'Hunar', 'ہنر')}</p>
-              <div className="grid grid-cols-2 gap-2">
-                {catalog?.categories.map((c) => {
-                  const on = skills.includes(c.key);
-                  return (
-                    <button key={c.key} onClick={() => setSkills(on ? skills.filter((s) => s !== c.key) : [...skills, c.key])}
-                      className={`flex items-center gap-2 rounded-2xl border-2 p-2.5 text-start text-xs font-bold ${on ? 'border-ink bg-ink text-white' : 'border-line bg-paper'}`}>
-                      <span className="text-lg">{c.icon}</span>{text3(c.name)}
-                    </button>
-                  );
-                })}
-              </div>
+              <p className="text-sm font-bold text-ink-2">{t('Skills', 'Hunar', 'ہنر')}</p>
+              <p className="urdu-adjust mb-2 mt-0.5 text-xs text-muted">{t('You only get requests for the jobs ticked here.', 'Requests sirf yahan tick kiye gaye kaamon ki aati hain.', 'درخواستیں صرف یہاں ٹک کیے گئے کاموں کی آتی ہیں۔')}</p>
+              <SkillPicker value={skills} onChange={setSkills} onCard />
             </div>
             <div>
               <label className="flex justify-between text-sm font-bold text-ink-2">{t('How far will you travel?', 'Kitni door tak jayenge?', 'کتنی دور تک جائیں گے؟')}<span className="num">{radius} km</span></label>
