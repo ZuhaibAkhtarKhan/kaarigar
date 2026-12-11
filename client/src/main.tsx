@@ -24,7 +24,7 @@ function CustomerShell({ children, nav = true }: { children: ReactNode; nav?: bo
     <Shell nav={nav ? [
       { to: '/', icon: <Home className="h-5 w-5" />, label: t('Home', 'Home', 'ہوم') },
       { to: '/jobs', icon: <Briefcase className="h-5 w-5" />, label: t('My jobs', 'Meri jobs', 'میرے کام') },
-      { to: '/me', icon: <User className="h-5 w-5" />, label: t('Profile', 'Profile', 'پروفائل') },
+      { to: '/me', icon: <User className="h-5 w-5" />, label: t('Settings', 'Settings', 'ترتیبات') },
     ] : undefined}>{children}</Shell>
   );
 }
@@ -36,7 +36,7 @@ function ProShell({ children, nav = true }: { children: ReactNode; nav?: boolean
       { to: '/pro', icon: <Inbox className="h-5 w-5" />, label: t('Requests', 'Requests', 'درخواستیں') },
       { to: '/pro/jobs', icon: <Briefcase className="h-5 w-5" />, label: t('My work', 'Mera kaam', 'میرا کام') },
       { to: '/pro/earnings', icon: <BarChart3 className="h-5 w-5" />, label: t('Earnings', 'Kamai', 'کمائی') },
-      { to: '/me', icon: <User className="h-5 w-5" />, label: t('Profile', 'Profile', 'پروفائل') },
+      { to: '/me', icon: <User className="h-5 w-5" />, label: t('Settings', 'Settings', 'ترتیبات') },
     ] : undefined}>{children}</Shell>
   );
 }

@@ -107,7 +107,7 @@ export default function Login() {
             <div className="grid h-10 w-10 place-items-center rounded-2xl bg-brand"><Wrench className="h-5 w-5" /></div>
             <span className="text-xl font-extrabold tracking-tight">Kaarigar</span>
           </div>
-          <div className="rounded-full bg-white/90"><LangSwitch compact /></div>
+          <div className="rounded-full bg-white/90"><LangSwitch /></div>
         </div>
         <h1 className="urdu-adjust relative mt-10 text-[34px] font-extrabold leading-[1.1]">
           {t('Your job.', 'Apna kaam.', 'اپنا کام۔')}<br />

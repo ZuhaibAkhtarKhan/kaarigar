@@ -5,7 +5,7 @@ import { api, post } from '../../lib/api';
 import { useApp, useCategory, useResource, useT, useText3 } from '../../lib/app';
 import type { Feed, JobCard, Me, Stats } from '../../lib/types';
 import { ding, rs, round50, timeAgo, timingLabel } from '../../lib/util';
-import { Button, Card, Empty, LangSwitch, PriceStepper, Sheet, Spinner, Stars, VerdictPill } from '../../components/ui';
+import { Button, Card, Empty, PriceStepper, Sheet, Spinner, Stars, VerdictPill } from '../../components/ui';
 import { SpeakButton } from '../../components/job';
 import { MediaThumb } from '../../components/video';
 
@@ -50,7 +50,6 @@ export default function ProFeed() {
             <p className="text-sm text-white/60">{t('Kaarigar Pro', 'Kaarigar Pro', 'کاریگر پرو')}</p>
             <p className="text-xl font-extrabold">{me?.name}</p>
           </div>
-          <div className="rounded-full bg-white/90"><LangSwitch compact /></div>
         </div>
         {!verified ? (
           <button onClick={() => nav('/pro/verify')} className="mt-4 flex w-full items-center justify-between rounded-3xl bg-brand p-4 text-start">

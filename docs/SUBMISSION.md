@@ -1,14 +1,14 @@
 # Submission text
 
-Copy the version that fits the form. Replace the three links first.
+Copy the version that fits the form. Replace the video link first.
 
-- **Repository:** YOUR_REPO_URL
+- **Repository:** https://github.com/ZuhaibAkhtarKhan/kaarigar
 - **Demo video:** YOUR_VIDEO_URL
-- **Live app:** YOUR_APP_URL
+- **Live app:** https://d2dgcj17heo7kr.cloudfront.net (sign in with any Pakistani mobile number, e.g. 0300 1234567)
 
 ## Short version (about 100 words)
 
-**Kaarigar: inDrive for handymen.** A customer posts a home repair by typing, speaking, or just taking a photo or a short video, names a price, and CNIC-verified handymen nearby accept or counter-offer within minutes. Each handyman is a one-person business. Kaarigar gives them leads, a fair price they agree to, an Urdu interface they can have read aloud, and an earnings book. Handymen are verified by SMS and CNIC: Gemini reads the card and selfie, and a person approves. House addresses stay hidden until hire, and extra charges need the customer's approval. It runs on AWS: EC2, plus a private, encrypted S3 bucket for photos and ID documents.
+**Kaarigar: inDrive for handymen.** A customer posts a home repair by typing, speaking, or just taking a photo or a short video, names a price, and CNIC-verified handymen nearby accept or counter-offer within minutes. Each handyman is a one-person business. Kaarigar gives them leads, a fair price they agree to, an Urdu interface they can have read aloud, and an earnings book. Handymen are verified by CNIC: Gemini reads the card and selfie, and a person approves. House addresses stay hidden until hire, and extra charges need the customer's approval. It runs on AWS: EC2 behind CloudFront, plus a private, encrypted S3 bucket for photos and ID documents.
 
 ## Full version
 
@@ -20,7 +20,7 @@ Copy the version that fits the form. Replace the three links first.
 - **Customers** describe the job by typing, speaking (Urdu, Roman Urdu or English), or just taking a photo or recording a short video of the problem. Google Gemini watches and listens to it and picks the trade and task, and a fair-price band guides the offer. Addresses work anywhere in Pakistan, from province down to a pin on the gate.
 - **Handymen** get leads pushed to their phone, accept with one tap or counter-offer, and follow one big button at a time: on my way, arrived, start work, done. They also get an earnings book and a WhatsApp visiting card. Everything is in Urdu, Roman Urdu or English, with read-aloud.
 - **Trust.**
-  - Phone numbers are verified by real SMS.
+  - Your mobile number is your account. SMS codes (Firebase Authentication) are built in and switch on with four settings; the live demo signs in with the number alone so judges can try it.
   - No handyman sees a job until their CNIC is checked. They photograph the card and the form fills itself. Gemini then checks the printed details against what was typed, the expiry, and whether the selfie matches the card photo.
   - A human reviewer approves, or rejects with a reason.
 
@@ -34,7 +34,8 @@ Copy the version that fits the form. Replace the three links first.
 **AWS.**
 - **Amazon S3** stores job photos, job videos and CNIC/selfie images in one private bucket. ID documents are under an encrypted prefix that only reviewers can open; job photos are served through short-lived presigned links.
 - **Amazon EC2** (free tier) hosts the app. An IAM instance role gives it access to S3, so no AWS keys are stored in the code.
+- **Amazon CloudFront** serves the app over HTTPS on a `cloudfront.net` address, which works on networks that block other hosting addresses (our campus firewall did).
 
-**Tech.** React 19 PWA, Node.js 26 with Express 5 and Socket.IO for live offers, and SQLite. Firebase Authentication handles SMS and Google Gemini handles vision and language, with OpenStreetMap maps and a Pakistan-wide list of 7 provinces/territories, 177 districts and 696 cities/tehsils.
+**Tech.** React 19 PWA, Node.js 26 with Express 5 and Socket.IO for live offers, and SQLite. Firebase Authentication can send SMS codes and Google Gemini handles vision and language, with OpenStreetMap maps and a Pakistan-wide list of 7 provinces/territories, 177 districts and 696 cities/tehsils.
 
 **Next.** NADRA Verisys for authoritative CNIC checks, JazzCash and Easypaisa payouts, and WhatsApp notifications. Revenue would come from a small flat fee per completed job, not a commission.

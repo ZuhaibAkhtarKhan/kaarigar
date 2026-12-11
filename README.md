@@ -2,6 +2,8 @@
 
 **Your job, your price.** A customer posts a household chore (a noisy fan, a leaking tap, an AC that won't cool) and offers a price. CNIC-verified handymen nearby accept it or send a counter-offer within minutes. The customer picks by price, rating and distance, and pays after the work.
 
+**Live:** https://d2dgcj17heo7kr.cloudfront.net · sign in with any Pakistani mobile number.
+
 Built for **AWSome Build Hackathon 1.0 — "Karobar, Redefined"**.
 **Tracks:** 01 Orders & Operations · 02 Customers · 03 Growth.
 
@@ -13,7 +15,7 @@ Kaarigar works like inDrive, adapted for home repairs:
 
 | For the customer | For the handyman (the micro-business) |
 |---|---|
-| Sign in with a **real SMS code** to their own number | Sign in by SMS, then **verify their CNIC** before they see any job: **photograph the card and the form fills itself** |
+| Sign in with their **mobile number** | Sign in with their number, then **verify their CNIC** before they see any job: **photograph the card and the form fills itself** |
 | Describe the job by typing, **speaking** (Urdu, Roman Urdu or English), **taking a photo or recording a short video**; Google Gemini fills in the trade and task | **Leads** pushed to the phone, filtered by skill and travel radius, with a ring and vibration |
 | A **Pakistan-wide address**: province → district → city/tehsil → mohalla, house, landmark → a map pin dragged to the exact gate | **Accept** with one tap or **counter-offer** (+100 / +200 / +500) |
 | See a **fair-price band** before naming a price | **Read-aloud** job cards and Urdu UI for handymen who read slowly |
@@ -23,7 +25,7 @@ Kaarigar works like inDrive, adapted for home repairs:
 
 ## Trust and verification
 
-- **Phone numbers are proven** with a one-time SMS code (Firebase Authentication). The server checks Google's signed ID token itself and accepts only Pakistani mobile numbers.
+- **Phone sign-in.** The live demo signs in with the number alone (open sign-in), so anyone can try it. Real SMS codes are built in: set the four `FIREBASE_*` values and the server checks Google's signed ID token itself, accepting only Pakistani mobile numbers.
 - **Handymen are identity-checked before they can work.** They photograph both sides of their CNIC and take a selfie holding it; Gemini reads the card front and fills in the number, name, father's name and date of birth for them to check. On submission the server instantly checks the number format, age 18+, and that the CNIC isn't already used by another account. Then Gemini reads all three photos for the reviewer: whether the printed number, name, father's name and date of birth match what was typed (compared in code, not by the model), the expiry date, whether the photos look like a real CNIC, whether the person is holding the card, whether their face matches the card photo, and short notes such as "photo of a screen" or "card marked SAMPLE". Without Gemini, on-server OCR (Tesseract) checks the number, name and date of birth. A **human reviewer** sees the images and the checks side by side and approves, or rejects with a reason the handyman sees. Unverified handymen can't go online, see the feed, or send offers; the server enforces this, not just the UI.
 - CNIC images live in a **private, encrypted S3 area** that only reviewers can open through the API.
 
@@ -39,6 +41,7 @@ Kaarigar works like inDrive, adapted for home repairs:
 |---|---|
 | **Amazon S3** | Stores job photos and videos, extra-cost photos and CNIC/selfie images in one private bucket (CNIC images under a separate `cnic/` prefix with server-side encryption). Videos are streamed to S3 from a temp file, never held in memory. Job photos and videos are served through 1-hour presigned links; CNIC images are streamed only to reviewers. Code: [server/src/services/storage.ts](server/src/services/storage.ts) |
 | **Amazon EC2** (free tier, IAM instance role) | Hosts the single container. S3 access comes from the instance role, so no AWS keys are stored in the app. Guide: [docs/DEPLOY_AWS.md](docs/DEPLOY_AWS.md) |
+| **Amazon CloudFront** | Serves the app over HTTPS at a `cloudfront.net` address (caching off, so offers and uploads go straight through). |
 
 ## Use of AI (Google Gemini, optional)
 

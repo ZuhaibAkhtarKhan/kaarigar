@@ -4,7 +4,7 @@ import { ChevronRight, MapPin, Sparkles } from 'lucide-react';
 import { useApp, useCategory, useResource, useT, useText3 } from '../../lib/app';
 import type { JobCard } from '../../lib/types';
 import { rs, timeAgo } from '../../lib/util';
-import { Button, Card, LangSwitch, SectionTitle, StatusPill } from '../../components/ui';
+import { Button, Card, SectionTitle, StatusPill } from '../../components/ui';
 import { VoiceButton } from '../../components/job';
 
 export default function CustomerHome() {
@@ -25,7 +25,6 @@ export default function CustomerHome() {
             <p className="text-sm text-white/60">{t('Assalam o Alaikum', 'Assalam o Alaikum', 'السلام علیکم')}</p>
             <p className="text-xl font-extrabold">{me?.name.split(' ')[0]} 👋</p>
           </div>
-          <div className="rounded-full bg-white/90"><LangSwitch compact /></div>
         </div>
         <div className="mt-2 flex items-center gap-1 text-xs text-white/60"><MapPin className="h-3.5 w-3.5" /> {me?.area}</div>
 

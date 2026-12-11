@@ -61,6 +61,10 @@ sudo docker run -d --name caddy --restart unless-stopped --network web -p 80:80 
   -v caddy-data:/data caddy:2 caddy reverse-proxy --from $HOST --to kaarigar:8080
 ```
 
+### CloudFront in front (for networks that block sslip.io)
+
+Some campus and office firewalls block `sslip.io`. A CloudFront distribution gives the app a `…cloudfront.net` address instead: CloudFront → **Create distribution**, origin type **Other**, origin domain `13-233-10-20.sslip.io` (yours), **HTTPS only**; viewer policy **Redirect HTTP to HTTPS**; allowed methods **GET, HEAD, OPTIONS, PUT, POST, PATCH, DELETE**; cache policy **CachingDisabled**; origin request policy **AllViewerExceptHostHeader**; response timeout **60** s; no WAF. Deploying takes a few minutes. Live updates (Socket.IO) work through it.
+
 ## 5. Firebase phone sign-in (optional)
 
 Without Firebase the app uses **open sign-in**: typing a Pakistani mobile number signs you in, with no SMS code. That is enough for a demo; anyone who types a number in `ADMIN_PHONES` also gets the reviewer screen. Set up Firebase only if you want real SMS codes:
