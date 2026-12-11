@@ -26,3 +26,15 @@ One request followed from left to right (same sample data, same Rs 1,500 pipe le
 | `our-solution/2-handyman-feed.png` | A nearby handyman sees it at the top of his feed: accept at her price or send his own |
 | `our-solution/3-offers.png` | Her offers: one at her price, two counter-offers, each with rating, distance and arrival time |
 | `our-solution/4-earnings.png` | The handyman's earnings book: this week, today, win rate and his digital visiting card |
+
+The same four screens in English, with English sample text, are in `our-solution-en/` under the same file names.
+
+## Title slide, three phones: `title-slide-en/`
+
+English screens for the three overlapping phones on the title slide, numbered by position. Read left to right they tell the story: a customer asks, a handyman nearby gets the request, offers come back.
+
+| File | Phone | Screen |
+|---|---|---|
+| `title-slide-en/1-left-customer-home.png` | Left | Customer home: "What needs fixing?" and an open pipe-leak request with 3 offers |
+| `title-slide-en/2-centre-handyman-feed.png` | Centre (front) | Handyman's feed: online, earnings, and a new request with Counter / Accept |
+| `title-slide-en/3-right-offers.png` | Right | Offers on the pipe leak: one at the customer's price, two counter-offers |
