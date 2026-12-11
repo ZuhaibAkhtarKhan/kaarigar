@@ -4,7 +4,7 @@ import { Camera, Check, Loader2, Mic, MicOff, Send, Volume2, X } from 'lucide-re
 import { api, post } from '../lib/api';
 import { useApp, useT } from '../lib/app';
 import type { JobDetail, JobStatus } from '../lib/types';
-import { compressImage, speak, speechRecognition, statusLabel, timeAgo } from '../lib/util';
+import { compressImage, speak, speechRecognition, statusLabel, timeAgo, typedText } from '../lib/util';
 
 export function JobMap({ lat, lng, me, height = 170 }: { lat: number; lng: number; me?: { lat: number; lng: number } | null; height?: number }) {
   const center: [number, number] = me ? [(lat + me.lat) / 2, (lng + me.lng) / 2] : [lat, lng];
@@ -82,7 +82,7 @@ export function Chat({ job, role }: { job: JobDetail; role: 'customer' | 'pro' }
         {job.messages.length === 0 && <p className="py-2 text-center text-xs text-muted">{t('No messages yet', 'Abhi koi message nahi', 'ابھی کوئی پیغام نہیں')}</p>}
         {job.messages.map((m) => (
           <div key={m.id} className={`flex ${m.fromMe ? 'justify-end' : 'justify-start'}`}>
-            <div dir="auto" className={`max-w-[80%] rounded-2xl px-3 py-2 text-start text-sm ${m.fromMe ? 'bg-ink text-white' : 'bg-paper text-ink'}`}>
+            <div dir="auto" className={`max-w-[80%] rounded-2xl px-3 py-2 text-start text-sm ${typedText(m.text)} ${m.fromMe ? 'bg-ink text-white' : 'bg-paper text-ink'}`}>
               {m.text}
               <div className={`num mt-0.5 text-[10px] ${m.fromMe ? 'text-white/60' : 'text-muted'}`}>{timeAgo(m.createdAt, t)}</div>
             </div>

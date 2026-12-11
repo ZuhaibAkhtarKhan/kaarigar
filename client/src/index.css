@@ -39,6 +39,9 @@
   }
 }
 
+/* Room for the phone's status bar when the app runs full screen (0 in a normal browser tab). */
+:root { --sat: env(safe-area-inset-top, 0px); }
+
 html, body, #root { height: 100%; }
 body {
   margin: 0;
@@ -54,6 +57,8 @@ body {
 [dir="rtl"] { font-family: var(--font-sans), var(--font-urdu); }
 /* Nastaliq needs taller lines than Latin text. */
 [dir="rtl"] .urdu-adjust, .font-urdu { line-height: 2.1; }
+/* Text people typed in Urdu script (see typedText in lib/util.ts) gets the same room. */
+.urdu-typed { line-height: 2.1; font-family: var(--font-sans), var(--font-urdu); }
 .font-urdu { font-family: var(--font-urdu); }
 [dir="rtl"] input, [dir="rtl"] textarea, [dir="rtl"] button { font-family: inherit; }
 .num { font-family: var(--font-sans); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }

@@ -19,6 +19,12 @@ export function minutesLeft(ts: number | null) {
   return ts == null ? null : Math.max(0, Math.ceil((ts - Date.now()) / 60000));
 }
 
+/** Class for text someone typed: Nastaliq needs taller lines when it is written in Urdu script. */
+export const typedText = (s: string | null | undefined) => (s && /[\u0600-\u06FF]/.test(s) ? 'urdu-typed' : '');
+
+/** "1 job", "3 jobs" (Urdu uses one word for both). */
+export const jobsWord = (n: number, t: T) => (n === 1 ? t('job', 'job', 'کام') : t('jobs', 'jobs', 'کام'));
+
 export function statusLabel(s: JobStatus, t: T) {
   const map: Record<JobStatus, [string, string, string]> = {
     open: ['Finding handymen', 'Kaarigar dhoond rahe hain', 'کاریگر ڈھونڈ رہے ہیں'],

@@ -73,6 +73,18 @@ export default function Login() {
     }
   };
 
+  // The button always looks ready; a short number gets a hint instead of a dead button.
+  const phoneBox = useRef<HTMLInputElement>(null);
+  const submitPhone = () => {
+    if (busy) return;
+    if (phone.replace(/\D/g, '').length < 10) {
+      phoneBox.current?.focus();
+      toast(t('Enter your mobile number, like 0300 1234567', 'Apna mobile number likhein, jaise 0300 1234567', 'اپنا موبائل نمبر لکھیں، جیسے 0300 1234567'));
+      return;
+    }
+    void (open ? enter() : requestCode());
+  };
+
   const verify = async () => {
     if (!confirmRef.current) return;
     setBusy(true);
@@ -100,7 +112,7 @@ export default function Login() {
 
   return (
     <div className="mx-auto flex min-h-full max-w-[440px] flex-col bg-paper">
-      <div className="relative overflow-hidden rounded-b-[36px] bg-ink px-6 pb-10 pt-6 text-white">
+      <div className="relative overflow-hidden rounded-b-[36px] bg-ink px-6 pb-10 pt-[calc(var(--sat)_+_1.5rem)] text-white">
         <div className="absolute -end-16 -top-16 h-56 w-56 rounded-full bg-brand/25 blur-2xl" />
         <div className="relative flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -126,10 +138,11 @@ export default function Login() {
             <label className="text-sm font-bold text-ink-2">{t('Mobile number', 'Mobile number', 'موبائل نمبر')}</label>
             <div className="mt-2 flex h-14 items-center gap-2 rounded-2xl border border-line bg-card px-4 focus-within:border-ink" dir="ltr">
               <span className="font-bold text-muted">🇵🇰</span>
-              <input inputMode="tel" autoComplete="tel" placeholder="0300 1234567" value={phone} onChange={(e) => setPhone(e.target.value)}
+              <input ref={phoneBox} inputMode="tel" autoComplete="tel" placeholder="0300 1234567" value={phone} onChange={(e) => setPhone(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && submitPhone()}
                 className="num flex-1 bg-transparent text-lg font-bold outline-none" />
             </div>
-            <Button className="mt-4 w-full" size="lg" loading={busy} disabled={phone.replace(/\D/g, '').length < 10} onClick={open ? enter : requestCode}>
+            <Button className="mt-4 w-full" size="lg" loading={busy} onClick={submitPhone}>
               {open ? t('Continue', 'Aagay barhein', 'آگے بڑھیں') : t('Get code', 'Code bhejein', 'کوڈ بھیجیں')}
             </Button>
 

@@ -124,7 +124,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     <Ctx.Provider value={value}>
       <div dir={lang === 'ur' ? 'rtl' : 'ltr'} className="h-full">
         {children}
-        <div className="pointer-events-none fixed inset-x-0 top-3 z-[2000] flex flex-col items-center gap-2 px-4">
+        <div className="pointer-events-none fixed inset-x-0 top-[calc(var(--sat)_+_0.75rem)] z-[2000] flex flex-col items-center gap-2 px-4">
           {toasts.map((t) => (
             <div key={t.id} className={`animate-pop pointer-events-auto max-w-sm rounded-2xl px-4 py-3 text-sm font-semibold shadow-lg ${
               t.tone === 'good' ? 'bg-money text-white' : t.tone === 'bad' ? 'bg-danger text-white' : 'bg-ink text-white'}`}>

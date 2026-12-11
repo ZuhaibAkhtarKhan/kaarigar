@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import { ArrowLeft, Clock, MapPin, MessageCircle, Phone, RotateCcw, ShieldCheck, TrendingUp } from 'lucide-react';
+import { Clock, MapPin, MessageCircle, Phone, RotateCcw, ShieldCheck, TrendingUp } from 'lucide-react';
 import { post } from '../../lib/api';
 import { useApp, useCategory, useResource, useT, useText3 } from '../../lib/app';
 import type { JobDetail, Offer } from '../../lib/types';
-import { ding, minutesLeft, rs, round50, timingLabel, whatsappLink } from '../../lib/util';
-import { AvatarLink, Button, Card, ProLine, SectionTitle, Sheet, Spinner, StarPicker, Stars, StatusPill } from '../../components/ui';
+import { ding, jobsWord, minutesLeft, rs, round50, timingLabel, typedText, whatsappLink } from '../../lib/util';
+import { AvatarLink, Button, Card, JobHeader, ProLine, SectionTitle, Sheet, Spinner, StarPicker, Stars } from '../../components/ui';
 import { Chat, JobMap, Progress, Timeline } from '../../components/job';
 import { JobVideo } from '../../components/video';
 import { Row } from './NewJob';
@@ -54,17 +54,12 @@ export default function CustomerJobPage() {
 
   return (
     <div className="pb-10">
-      <div className="sticky top-0 z-10 flex items-center gap-3 bg-paper/95 px-4 py-3 backdrop-blur">
-        <button onClick={() => nav('/')} className="grid h-10 w-10 place-items-center rounded-2xl bg-card" aria-label="Back"><ArrowLeft className="h-5 w-5 rtl:rotate-180" /></button>
-        <div className="min-w-0 flex-1">
-          <p className="truncate font-extrabold">{c?.icon} {text3(job.title)}</p>
-          <p className="truncate text-xs text-muted">{job.area} · {timingLabel(job.timing, t)}</p>
-        </div>
-        <StatusPill status={job.status} />
-      </div>
+      <JobHeader title={<>{c?.icon} {text3(job.title)}</>} sub={`${job.area} · ${timingLabel(job.timing, t)}`} onBack={() => nav('/')}>
+        {job.status === 'open' && <SearchPanel job={job} busy={busy} act={act} />}
+      </JobHeader>
 
       <div className="space-y-4 px-4">
-        {job.status === 'open' && <OpenState job={job} busy={busy} onHire={setHire} act={act} />}
+        {job.status === 'open' && <OfferList job={job} busy={busy} onHire={setHire} act={act} />}
 
         {['assigned', 'on_the_way', 'arrived', 'in_progress'].includes(job.status) && job.pro && (
           <>
@@ -74,7 +69,7 @@ export default function CustomerJobPage() {
               <Card className="animate-pop border-2 border-sky">
                 <p className="text-xs font-extrabold uppercase tracking-wide text-sky">{t('Needs your approval', 'Aap ki manzoori chahiye', 'آپ کی منظوری چاہیے')}</p>
                 <p className="mt-1 text-lg font-extrabold">{t('Extra cost', 'Extra kharcha', 'اضافی خرچہ')}: <span className="num">{rs(pendingExtra.amount)}</span></p>
-                <p dir="auto" className="mt-1 text-start text-sm text-ink-2">{pendingExtra.reason}</p>
+                <p dir="auto" className={`mt-1 text-start text-sm text-ink-2 ${typedText(pendingExtra.reason)}`}>{pendingExtra.reason}</p>
                 {pendingExtra.photoUrl && <img src={pendingExtra.photoUrl} alt="" className="mt-2 h-36 w-full rounded-2xl object-cover" />}
                 <p className="mt-2 text-xs text-muted">
                   {t(`New total if approved: ${rs((job.agreedPrice ?? 0) + job.extrasTotal + pendingExtra.amount)}`,
@@ -114,7 +109,7 @@ export default function CustomerJobPage() {
           <>
             <SectionTitle>{t('Details', 'Tafseel', 'تفصیل')}</SectionTitle>
             <Card className="space-y-3">
-              {job.description && <p dir="auto" className="text-start text-sm">{job.description}</p>}
+              {job.description && <p dir="auto" className={`text-start text-sm ${typedText(job.description)}`}>{job.description}</p>}
               {job.photoUrl && <img src={job.photoUrl} alt="" className="h-44 w-full rounded-2xl object-cover" />}
               {job.videoUrl && <JobVideo src={job.videoUrl} poster={job.videoPosterUrl} />}
               <p dir="auto" className="flex items-start gap-1 text-start text-xs text-muted"><MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" />{[job.address, job.locality, job.city, job.district !== job.city ? job.district : ''].filter(Boolean).join(', ')}{job.landmark ? ` · ${job.landmark}` : ''}</p>
@@ -141,7 +136,7 @@ export default function CustomerJobPage() {
               <AvatarLink to={`/u/${hire.pro.id}`} name={hire.pro.name} />
               <div className="min-w-0 flex-1">
                 <ProLine name={hire.pro.name} verified={hire.pro.cnicVerified} to={`/u/${hire.pro.id}`} />
-                <p className="text-xs text-muted"><Stars value={hire.pro.rating} size={12} /> · {hire.pro.jobsDone} {t('jobs', 'jobs', 'کام')}</p>
+                <p className="text-xs text-muted"><Stars value={hire.pro.rating} size={12} /> · {hire.pro.jobsDone} {jobsWord(hire.pro.jobsDone, t)}</p>
               </div>
               <p className="num text-xl font-extrabold">{rs(hire.price)}</p>
             </div>
@@ -172,7 +167,8 @@ export default function CustomerJobPage() {
   );
 }
 
-function OpenState({ job, busy, onHire, act }: { job: JobDetail; busy: boolean; onHire: (o: Offer) => void; act: (fn: () => Promise<unknown>, ok?: string) => Promise<void> }) {
+/** Live state of an open request, in the dark header: who has answered, time left, and a quick way to raise the price. */
+function SearchPanel({ job, busy, act }: { job: JobDetail; busy: boolean; act: (fn: () => Promise<unknown>, ok?: string) => Promise<void> }) {
   const t = useT();
   const [, force] = useState(0);
   useEffect(() => {
@@ -180,62 +176,97 @@ function OpenState({ job, busy, onHire, act }: { job: JobDetail; busy: boolean; 
     return () => clearInterval(i);
   }, []);
   const left = minutesLeft(job.expiresAt);
+  const count = job.offers.filter((o) => o.status === 'pending').length;
+  const timeLeft = left != null && <><Clock className="inline h-3.5 w-3.5 align-[-2px]" /> <span className="num">{left}</span> {t('min left', 'min baqi', 'منٹ باقی')}</>;
+  const raise = (
+    <div className={`flex items-center gap-2 ${count ? 'mt-4 border-t border-white/10 pt-3.5' : 'mt-4 justify-center'}`}>
+      <TrendingUp className="h-4 w-4 shrink-0 text-white/50" />
+      <span className={`text-xs font-bold text-white/70 ${count ? 'flex-1' : ''}`}>{t('Raise offer', 'Offer barhayein', 'آفر بڑھائیں')}</span>
+      {[50, 100, 200].map((d) => (
+        <button key={d} disabled={busy} onClick={() => act(() => post(`/jobs/${job.id}/raise`, { offerPrice: job.offerPrice + d }), t('Offer raised', 'Offer barh gayi', 'آفر بڑھ گئی'))}
+          className="num rounded-full bg-brand-soft px-3 py-1.5 text-xs font-extrabold text-brand-dark active:scale-95 disabled:opacity-50">+{d}</button>
+      ))}
+    </div>
+  );
+
+  // Nobody has answered yet: the big "searching" pulse, like a ride-hailing app.
+  if (count === 0) {
+    return (
+      <div className="pt-1 text-center">
+        <div className="relative mx-auto my-2 grid h-24 w-24 place-items-center">
+          <span className="animate-pulse-ring absolute inset-0 rounded-full bg-brand/45" />
+          <span className="animate-pulse-ring absolute inset-0 rounded-full bg-brand/30 [animation-delay:0.8s]" />
+          <span className="relative grid h-16 w-16 place-items-center rounded-full bg-brand text-3xl">🔎</span>
+        </div>
+        <p className="mt-1 text-lg font-extrabold">{t('Asking handymen nearby…', 'Qareeb ke kaarigaron se pooch rahe hain…', 'قریب کے کاریگروں سے پوچھ رہے ہیں…')}</p>
+        <p className="mt-1 text-sm text-white/60">
+          {t('Your offer', 'Aap ki offer', 'آپ کی آفر')}: <span className="num font-extrabold text-white">{rs(job.offerPrice)}</span>{left != null && <> · {timeLeft}</>}
+        </p>
+        {raise}
+      </div>
+    );
+  }
+
+  // Offers are in: keep this short so they show without scrolling.
+  return (
+    <div className="rounded-3xl bg-white/[0.07] p-4">
+      <div className="flex items-center gap-3">
+        <span className="relative grid h-11 w-11 shrink-0 place-items-center">
+          <span className="animate-pulse-ring absolute inset-0 rounded-full bg-money/60" />
+          <span className="num relative grid h-11 w-11 place-items-center rounded-full bg-money text-lg font-extrabold">{count}</span>
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="urdu-adjust font-extrabold leading-snug">
+            {t(`${count} offer${count > 1 ? 's' : ''} so far`, `${count} offer${count > 1 ? 's' : ''} aa gayi`, `${count} آفرز آ گئیں`)}
+          </p>
+          <p className="text-xs text-white/60">{left != null ? timeLeft : t('More may come', 'Aur bhi aa sakti hain', 'اور بھی آ سکتی ہیں')}</p>
+        </div>
+        <div className="shrink-0 text-end">
+          <p className="text-[11px] font-semibold text-white/60">{t('Your offer', 'Aap ki offer', 'آپ کی آفر')}</p>
+          <p className="num text-lg font-extrabold">{rs(job.offerPrice)}</p>
+        </div>
+      </div>
+      {raise}
+    </div>
+  );
+}
+
+function OfferList({ job, busy, onHire, act }: { job: JobDetail; busy: boolean; onHire: (o: Offer) => void; act: (fn: () => Promise<unknown>, ok?: string) => Promise<void> }) {
+  const t = useT();
   const offers = job.offers.filter((o) => o.status === 'pending');
+  if (offers.length === 0) return null;
 
   return (
     <>
-      <Card className="overflow-hidden text-center">
-        <div className="relative mx-auto my-3 grid h-24 w-24 place-items-center">
-          <span className="animate-pulse-ring absolute inset-0 rounded-full bg-brand/40" />
-          <span className="animate-pulse-ring absolute inset-0 rounded-full bg-brand/30 [animation-delay:0.8s]" />
-          <span className="relative grid h-16 w-16 place-items-center rounded-full bg-brand text-3xl text-white">🔎</span>
-        </div>
-        <p className="text-lg font-extrabold">
-          {offers.length === 0
-            ? t('Asking handymen nearby…', 'Qareeb ke kaarigaron se pooch rahe hain…', 'قریب کے کاریگروں سے پوچھ رہے ہیں…')
-            : t(`${offers.length} offer${offers.length > 1 ? 's' : ''} so far`, `Ab tak ${offers.length} offers`, `اب تک ${offers.length} آفرز`)}
-        </p>
-        <p className="mt-1 text-sm text-muted">
-          {t('Your offer', 'Aap ki offer', 'آپ کی آفر')}: <span className="num font-extrabold text-ink">{rs(job.offerPrice)}</span>
-          {left != null && <> · <Clock className="inline h-3.5 w-3.5" /> <span className="num">{left}</span> {t('min left', 'min baqi', 'منٹ باقی')}</>}
-        </p>
-        <div className="mt-4 flex items-center justify-center gap-2">
-          <TrendingUp className="h-4 w-4 text-muted" />
-          <span className="text-xs font-bold text-muted">{t('Raise offer', 'Offer barhayein', 'آفر بڑھائیں')}</span>
-          {[50, 100, 200].map((d) => (
-            <button key={d} disabled={busy} onClick={() => act(() => post(`/jobs/${job.id}/raise`, { offerPrice: job.offerPrice + d }), t('Offer raised', 'Offer barh gayi', 'آفر بڑھ گئی'))}
-              className="num rounded-full bg-brand-soft px-3 py-1.5 text-xs font-extrabold text-brand-dark disabled:opacity-50">+{d}</button>
-          ))}
-        </div>
-      </Card>
-
-      {offers.length > 0 && <SectionTitle>{t('Offers', 'Offers', 'آفرز')}</SectionTitle>}
+      <SectionTitle>{t('Offers', 'Offers', 'آفرز')}</SectionTitle>
       <div className="space-y-3">
         {offers.map((o) => (
-          <Card key={o.id} className="animate-slide-up">
+          <Card key={o.id} className="animate-slide-up shadow-[0_10px_30px_-18px_rgba(22,19,15,0.35)]">
             <div className="flex items-start gap-3">
-              <AvatarLink to={`/u/${o.pro.id}`} name={o.pro.name} tone="dark" />
+              <AvatarLink to={`/u/${o.pro.id}`} name={o.pro.name} size={48} />
               <div className="min-w-0 flex-1">
                 <ProLine name={o.pro.name} verified={o.pro.cnicVerified} to={`/u/${o.pro.id}`} />
-                <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted">
+                <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-xs text-muted">
                   <Stars value={o.pro.rating} size={12} />
                   <span>({o.pro.ratingCount})</span>
-                  <span>· {o.pro.jobsDone} {t('jobs', 'jobs', 'کام')}</span>
+                  <span>· {o.pro.jobsDone} {jobsWord(o.pro.jobsDone, t)}</span>
                   <span>· {o.pro.experienceYears} {t('yrs', 'saal', 'سال')}</span>
                 </div>
-                <p className="mt-1 text-xs text-muted">
-                  {o.distanceKm != null && <><span className="num">{o.distanceKm}</span> km · </>}
-                  {t('arrives in', 'pohanchega', 'پہنچے گا')} <span className="num">{o.etaMin}</span> min
+                <p className="mt-1 flex flex-wrap items-center gap-x-2.5 text-xs text-muted">
+                  {o.distanceKm != null && <span className="flex items-center gap-1"><MapPin className="h-3 w-3" /><span className="num">{o.distanceKm} km</span></span>}
+                  <span className="flex items-center gap-1" title={t('Can reach in', 'Pohanch sakta hai', 'پہنچ سکتا ہے')}>
+                    <Clock className="h-3 w-3" />{t(`in ${o.etaMin} min`, `${o.etaMin} min mein`, `${o.etaMin} منٹ میں`)}
+                  </span>
                 </p>
               </div>
-              <div className="text-end">
+              <div className="shrink-0 text-end">
                 <p className="num text-xl font-extrabold">{rs(o.price)}</p>
                 {o.atYourPrice
-                  ? <span className="text-[11px] font-bold text-money">{t('Your price', 'Aap ki qeemat', 'آپ کی قیمت')}</span>
-                  : <span className="text-[11px] font-bold text-brand-dark">{t('Counter-offer', 'Jawabi offer', 'جوابی آفر')}</span>}
+                  ? <span className="mt-0.5 inline-block rounded-full bg-money-soft px-2 py-0.5 text-[11px] font-bold text-money">{t('Your price', 'Aap ki qeemat', 'آپ کی قیمت')}</span>
+                  : <span className="mt-0.5 inline-block rounded-full bg-brand-soft px-2 py-0.5 text-[11px] font-bold text-brand-dark">{t('Counter-offer', 'Jawabi offer', 'جوابی آفر')}</span>}
               </div>
             </div>
-            {o.note && <p dir="auto" className="mt-2 rounded-xl bg-paper px-3 py-2 text-xs italic text-ink-2">“{o.note}”</p>}
+            {o.note && <p dir="auto" className={`mt-2 rounded-xl bg-paper px-3 py-2 text-xs italic text-ink-2 ${typedText(o.note)}`}>“{o.note}”</p>}
             <div className="mt-3 grid grid-cols-[1fr_2fr] gap-2">
               <Button variant="ghost" size="md" disabled={busy} onClick={() => act(() => post(`/jobs/${job.id}/offers/${o.id}/decline`))}>{t('Decline', 'Nahi', 'نہیں')}</Button>
               <Button variant="money" size="md" disabled={busy} onClick={() => onHire(o)}>{t('Accept', 'Qubool', 'قبول')} · <span className="num">{rs(o.price)}</span></Button>
@@ -253,10 +284,10 @@ function ProCard({ job }: { job: JobDetail }) {
   return (
     <Card>
       <div className="flex items-center gap-3">
-        <AvatarLink to={`/u/${pro.id}`} name={pro.name} tone="dark" size={52} />
+        <AvatarLink to={`/u/${pro.id}`} name={pro.name} size={52} />
         <div className="min-w-0 flex-1">
           <ProLine name={pro.name} verified={pro.cnicVerified} to={`/u/${pro.id}`} />
-          <p className="text-xs text-muted"><Stars value={pro.rating} size={12} /> ({pro.ratingCount}) · {pro.jobsDone} {t('jobs', 'jobs', 'کام')}</p>
+          <p className="text-xs text-muted"><Stars value={pro.rating} size={12} /> ({pro.ratingCount}) · {pro.jobsDone} {jobsWord(pro.jobsDone, t)}</p>
           {pro.cnicVerified && <p className="mt-0.5 flex items-center gap-1 text-[11px] font-bold text-sky"><ShieldCheck className="h-3.5 w-3.5" />{t('CNIC verified', 'CNIC verified', 'شناختی کارڈ تصدیق شدہ')}</p>}
         </div>
       </div>

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import { Copy, Share2, TrendingUp, Wallet } from 'lucide-react';
 import { useApp, useCategory, useResource, useT, useText3 } from '../../lib/app';
 import type { Stats } from '../../lib/types';
-import { rs, shareOnWhatsApp, timeAgo } from '../../lib/util';
+import { jobsWord, rs, shareOnWhatsApp, timeAgo, typedText } from '../../lib/util';
 import { Card, SectionTitle, Spinner, Stars } from '../../components/ui';
 
 export default function Earnings() {
@@ -25,11 +25,11 @@ export default function Earnings() {
 
   return (
     <div className="pb-10">
-      <div className="rounded-b-[32px] bg-ink px-5 pb-6 pt-6 text-white">
+      <div className="rounded-b-[32px] bg-ink px-5 pb-6 pt-[calc(var(--sat)_+_1.5rem)] text-white">
         <p className="urdu-adjust text-sm text-white/60">{t('My business', 'Mera karobar', 'میرا کاروبار')}</p>
         <p className="mt-1 text-sm text-white/80">{t('Earned in the last 7 days', 'Pichlay 7 din ki kamai', 'پچھلے 7 دن کی کمائی')}</p>
         <p className="num text-4xl font-extrabold">{rs(s.week.amount)}</p>
-        <p className="mt-1 text-xs text-white/60"><span className="num">{s.week.jobs}</span> {t('jobs', 'jobs', 'کام')}</p>
+        <p className="mt-1 text-xs text-white/60"><span className="num">{s.week.jobs}</span> {jobsWord(s.week.jobs, t)}</p>
         <div className="mt-4 rounded-3xl bg-white p-3 text-ink">
           <WeekChart days={s.days} lang={lang} />
         </div>
@@ -37,8 +37,8 @@ export default function Earnings() {
 
       <div className="px-4">
         <div className="mt-4 grid grid-cols-3 gap-2">
-          <Tile label={t('Today', 'Aaj', 'آج')} value={rs(s.today.amount)} sub={`${s.today.jobs} ${t('jobs', 'jobs', 'کام')}`} />
-          <Tile label={t('30 days', '30 din', '30 دن')} value={rs(s.month.amount)} sub={`${s.month.jobs} ${t('jobs', 'jobs', 'کام')}`} />
+          <Tile label={t('Today', 'Aaj', 'آج')} value={rs(s.today.amount)} sub={`${s.today.jobs} ${jobsWord(s.today.jobs, t)}`} />
+          <Tile label={t('30 days', '30 din', '30 دن')} value={rs(s.month.amount)} sub={`${s.month.jobs} ${jobsWord(s.month.jobs, t)}`} />
           <Tile label={t('Offers won', 'Offers jeetin', 'جیتی آفرز')} value={s.winRate == null ? '—' : `${s.winRate}%`} sub={t('win rate', 'kamyabi', 'کامیابی')} />
         </div>
 
@@ -95,11 +95,11 @@ export default function Earnings() {
           {s.reviews.map((r, i) => (
             <Card key={i} className="py-3">
               <div className="flex items-center justify-between text-xs text-muted"><span className="font-bold text-ink">{r.by}</span><span>{'★'.repeat(r.stars)} · {timeAgo(r.at, t)}</span></div>
-              {r.comment && <p dir="auto" className="mt-1 text-start text-sm">{r.comment}</p>}
+              {r.comment && <p dir="auto" className={`mt-1 text-start text-sm ${typedText(r.comment)}`}>{r.comment}</p>}
             </Card>
           ))}
         </div>
-        <p className="mt-4 flex items-center justify-center gap-1 text-xs text-muted"><TrendingUp className="h-3.5 w-3.5" />{t('All-time', 'Ab tak', 'اب تک')}: <span className="num font-bold">{rs(s.allTime.amount)}</span> · <span className="num">{s.allTime.jobs}</span> {t('jobs', 'jobs', 'کام')}</p>
+        <p className="mt-4 flex items-center justify-center gap-1 text-xs text-muted"><TrendingUp className="h-3.5 w-3.5" />{t('All-time', 'Ab tak', 'اب تک')}: <span className="num font-bold">{rs(s.allTime.amount)}</span> · <span className="num">{s.allTime.jobs}</span> {jobsWord(s.allTime.jobs, t)}</p>
       </div>
     </div>
   );
@@ -129,7 +129,7 @@ function WeekChart({ days, lang }: { days: Stats['days']; lang: string }) {
     <div dir="ltr">
       <div className="flex items-baseline justify-between px-1">
         <span className="text-xs font-bold text-muted">{new Date(d.day).toLocaleDateString('en-PK', { weekday: 'long', day: 'numeric', month: 'short' })}</span>
-        <span className="num text-sm font-extrabold">{rs(d.amount)} <span className="text-xs font-semibold text-muted">· {d.jobs} jobs</span></span>
+        <span className="num text-sm font-extrabold">{rs(d.amount)} <span className="text-xs font-semibold text-muted">· {d.jobs} {d.jobs === 1 ? 'job' : 'jobs'}</span></span>
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} className="mt-1 w-full" role="img" aria-label="Earnings per day, last 7 days">
         <line x1={0} x2={W} y1={baseline} y2={baseline} stroke="#e8e1d6" strokeWidth={1} />

@@ -4,7 +4,7 @@ import { ArrowRight, Clock, IdCard, MapPin, Navigation, Power } from 'lucide-rea
 import { api, post } from '../../lib/api';
 import { useApp, useCategory, useResource, useT, useText3 } from '../../lib/app';
 import type { Feed, JobCard, Me, Stats } from '../../lib/types';
-import { ding, rs, round50, timeAgo, timingLabel } from '../../lib/util';
+import { ding, rs, round50, timeAgo, timingLabel, typedText } from '../../lib/util';
 import { Button, Card, Empty, PriceStepper, Sheet, Spinner, Stars, VerdictPill } from '../../components/ui';
 import { SpeakButton } from '../../components/job';
 import { JobVideo } from '../../components/video';
@@ -44,14 +44,21 @@ export default function ProFeed() {
 
   return (
     <div className="pb-8">
-      <div className="rounded-b-[32px] bg-ink px-5 pb-5 pt-5 text-white">
-        <div className="flex items-center justify-between">
-          <div>
+      <div className="rounded-b-[32px] bg-ink px-5 pb-5 pt-[calc(var(--sat)_+_1.25rem)] text-white">
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0">
             <p className="text-sm text-white/60">{t('Kaarigar Pro', 'Kaarigar Pro', 'کاریگر پرو')}</p>
-            <p className="text-xl font-extrabold">{me?.name}</p>
+            <p className="truncate text-xl font-extrabold">{me?.name}</p>
           </div>
+          {verified && (
+            <button onClick={toggleOnline} role="switch" aria-checked={online}
+              className={`flex h-11 shrink-0 items-center gap-2 rounded-full ps-1.5 pe-4 text-sm font-extrabold transition active:scale-95 ${online ? 'bg-money text-white shadow-[0_6px_18px_-6px_rgba(14,159,110,0.8)]' : 'bg-white/10 text-white/75'}`}>
+              <span className={`grid h-8 w-8 place-items-center rounded-full ${online ? 'bg-white text-money' : 'bg-white/15 text-white'}`}><Power className="h-4 w-4" /></span>
+              {online ? t('Online', 'Online', 'آن لائن') : t('Offline', 'Offline', 'آف لائن')}
+            </button>
+          )}
         </div>
-        {!verified ? (
+        {!verified && (
           <button onClick={() => nav('/pro/verify')} className="mt-4 flex w-full items-center justify-between rounded-3xl bg-brand p-4 text-start">
             <div>
               <p className="urdu-adjust text-lg font-extrabold">
@@ -66,17 +73,8 @@ export default function ProFeed() {
             </div>
             <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/20"><IdCard /></span>
           </button>
-        ) : (
-        <button onClick={toggleOnline}
-          className={`mt-4 flex w-full items-center justify-between rounded-3xl p-4 transition ${online ? 'bg-money' : 'bg-white/10'}`}>
-          <div className="text-start">
-            <p className="urdu-adjust text-lg font-extrabold">{online ? t('You are online', 'Aap online hain', 'آپ آن لائن ہیں') : t('You are offline', 'Aap offline hain', 'آپ آف لائن ہیں')}</p>
-            <p className="urdu-adjust text-xs text-white/75">{online ? t('Getting requests near you', 'Qareeb ki requests aa rahi hain', 'قریب کی درخواستیں آ رہی ہیں') : t('Tap to start getting work', 'Kaam lene ke liye dabayein', 'کام لینے کے لیے دبائیں')}</p>
-          </div>
-          <span className={`grid h-12 w-12 place-items-center rounded-2xl ${online ? 'bg-white text-money' : 'bg-white/15'}`}><Power /></span>
-        </button>
         )}
-        <div className="mt-3 grid grid-cols-3 gap-2 text-center">
+        <div className="mt-4 grid grid-cols-3 gap-2 text-center">
           <Mini label={t('Today', 'Aaj', 'آج')} value={rs(stats.data?.today.amount)} />
           <Mini label={t('This week', 'Is hafte', 'اس ہفتے')} value={rs(stats.data?.week.amount)} />
           <Mini label={t('Rating', 'Rating', 'ریٹنگ')} value={stats.data ? `★ ${stats.data.rating.toFixed(1)}` : '—'} />
@@ -97,7 +95,15 @@ export default function ProFeed() {
         )}
 
         <div className="mb-2 mt-5 flex items-center justify-between px-1">
-          <h2 className="urdu-adjust text-[13px] font-extrabold uppercase tracking-wide text-muted">{t('Requests near you', 'Qareeb ki requests', 'قریب کی درخواستیں')}</h2>
+          <h2 className="urdu-adjust flex items-center gap-2 text-[13px] font-extrabold uppercase tracking-wide text-muted">
+            {online && verified && (
+              <span className="relative flex h-2 w-2" aria-hidden>
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-money opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-money" />
+              </span>
+            )}
+            {t('Requests near you', 'Qareeb ki requests', 'قریب کی درخواستیں')}
+          </h2>
           {feed.data && <span className="num text-xs font-bold text-muted">{feed.data.radiusKm} km</span>}
         </div>
 
@@ -182,7 +188,7 @@ function RequestCard({ job, onCounter, reload, busyJob }: { job: JobCard; onCoun
         </div>
         <SpeakButton text={readAloud} />
       </div>
-      {job.description && <p dir="auto" className="mt-2 line-clamp-2 text-start text-sm text-ink-2">{job.description}</p>}
+      {job.description && <p dir="auto" className={`mt-2 line-clamp-2 text-start text-sm text-ink-2 ${typedText(job.description)}`}>{job.description}</p>}
       {job.videoUrl
         ? <div className="mt-2"><JobVideo src={job.videoUrl} poster={job.videoPosterUrl} className="h-48" /></div>
         : job.photoUrl && (

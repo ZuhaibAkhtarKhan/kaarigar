@@ -102,7 +102,7 @@ export default function NewJob() {
 
   return (
     <div className="pb-28">
-      <div className="sticky top-0 z-10 flex items-center gap-3 bg-paper/95 px-4 py-3 backdrop-blur">
+      <div className="sticky top-0 z-10 flex items-center gap-3 bg-paper/95 px-4 pb-3 pt-[calc(var(--sat)_+_0.75rem)] backdrop-blur">
         <button onClick={() => nav(-1)} className="grid h-10 w-10 place-items-center rounded-2xl bg-card" aria-label="Back"><ArrowLeft className="h-5 w-5 rtl:rotate-180" /></button>
         <h1 className="urdu-adjust text-lg font-extrabold">{t('New request', 'Nayi request', 'نئی درخواست')}</h1>
       </div>

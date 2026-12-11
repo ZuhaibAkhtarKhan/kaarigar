@@ -72,7 +72,7 @@ export default function Admin() {
 
   return (
     <div className="px-4 pb-10" dir="ltr">
-      <h1 className="py-4 text-xl font-extrabold">CNIC reviews</h1>
+      <h1 className="pb-4 pt-[calc(var(--sat)_+_1rem)] text-xl font-extrabold">CNIC reviews</h1>
       <div className="mb-4 grid grid-cols-3 gap-1 rounded-2xl bg-card p-1">
         {(['pending', 'approved', 'rejected'] as const).map((s) => (
           <button key={s} onClick={() => setTab(s)} className={`rounded-xl py-2 text-sm font-bold capitalize ${tab === s ? 'bg-ink text-white' : 'text-ink-2'}`}>{s}</button>

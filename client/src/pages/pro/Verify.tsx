@@ -120,7 +120,7 @@ export default function Verify() {
   };
 
   const header = (
-    <div className="flex items-center gap-3 py-3">
+    <div className="flex items-center gap-3 pb-3 pt-[calc(var(--sat)_+_0.75rem)]">
       <button onClick={() => nav(-1)} className="grid h-10 w-10 place-items-center rounded-2xl bg-card" aria-label="Back"><ArrowLeft className="h-5 w-5 rtl:rotate-180" /></button>
       <h1 className="urdu-adjust text-lg font-extrabold">{t('CNIC verification', 'CNIC tasdeeq', 'شناختی کارڈ کی تصدیق')}</h1>
     </div>

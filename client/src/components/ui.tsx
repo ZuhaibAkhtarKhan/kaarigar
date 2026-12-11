@@ -1,6 +1,6 @@
 import { useEffect, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { Link, NavLink } from 'react-router';
-import { BadgeCheck, ChevronRight, Loader2, Minus, Plus, Star, X } from 'lucide-react';
+import { ArrowLeft, BadgeCheck, ChevronRight, Loader2, Minus, Plus, Star, X } from 'lucide-react';
 import { useApp, useT } from '../lib/app';
 import type { JobStatus, Lang, Verdict } from '../lib/types';
 import { rs, statusLabel, statusTone, verdictLabel, verdictTone } from '../lib/util';
@@ -79,11 +79,20 @@ export function StarPicker({ value, onChange }: { value: number; onChange: (n: n
   );
 }
 
-export function Avatar({ name, size = 44, tone = 'brand' }: { name: string; size?: number; tone?: 'brand' | 'dark' }) {
+/** Soft colours for initials, picked from the name so a person always gets the same one. */
+const AVATAR_TONES = [
+  'bg-brand-soft text-brand-dark', 'bg-sky-soft text-sky', 'bg-money-soft text-money',
+  'bg-violet-100 text-violet-700', 'bg-amber-100 text-amber-700', 'bg-rose-100 text-rose-600',
+];
+type AvatarTone = 'auto' | 'brand' | 'dark';
+
+export function Avatar({ name, size = 44, tone = 'auto' }: { name: string; size?: number; tone?: AvatarTone }) {
   const initials = name.replace(/\(.*?\)/g, '').trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+  const hash = [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
+  const colours = tone === 'dark' ? 'bg-ink text-white' : tone === 'brand' ? AVATAR_TONES[0] : AVATAR_TONES[hash % AVATAR_TONES.length];
   return (
     <div style={{ width: size, height: size, fontSize: size * 0.36 }}
-      className={`grid shrink-0 place-items-center rounded-2xl font-extrabold ${tone === 'brand' ? 'bg-brand-soft text-brand-dark' : 'bg-ink text-white'}`}>
+      className={`grid shrink-0 place-items-center rounded-2xl font-extrabold ${colours}`}>
       <span className="num">{initials}</span>
     </div>
   );
@@ -91,7 +100,7 @@ export function Avatar({ name, size = 44, tone = 'brand' }: { name: string; size
 
 export function StatusPill({ status }: { status: JobStatus }) {
   const t = useT();
-  return <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold ${statusTone(status)}`}>{statusLabel(status, t)}</span>;
+  return <span className={`inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-bold ${statusTone(status)}`}>{statusLabel(status, t)}</span>;
 }
 
 export function VerdictPill({ verdict }: { verdict: Verdict }) {
@@ -225,8 +234,27 @@ export function ProLine({ name, verified, to }: { name: string; verified?: boole
 }
 
 /** A person's avatar that opens their profile. */
-export function AvatarLink({ to, ...props }: { to: string; name: string; size?: number; tone?: 'brand' | 'dark' }) {
+export function AvatarLink({ to, ...props }: { to: string; name: string; size?: number; tone?: AvatarTone }) {
   return <Link to={to} className="shrink-0"><Avatar {...props} /></Link>;
+}
+
+/**
+ * Dark top bar of a job page: back, title, place and time. It stays put while the page
+ * scrolls; `children` (live status) sit in the dark area under it.
+ */
+export function JobHeader({ title, sub, onBack, children }: { title: ReactNode; sub: ReactNode; onBack: () => void; children?: ReactNode }) {
+  return (
+    <>
+      <div className={`sticky top-0 z-10 flex items-center gap-3 bg-ink px-4 pt-[calc(var(--sat)_+_0.75rem)] text-white ${children ? 'pb-3' : 'mb-4 rounded-b-[28px] pb-4'}`}>
+        <button onClick={onBack} className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-white/10 active:bg-white/20" aria-label="Back"><ArrowLeft className="h-5 w-5 rtl:rotate-180" /></button>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-[17px] font-extrabold leading-snug">{title}</p>
+          <p className="truncate text-xs text-white/60">{sub}</p>
+        </div>
+      </div>
+      {children && <div className="mb-4 rounded-b-[32px] bg-ink px-4 pb-5 pt-1 text-white">{children}</div>}
+    </>
+  );
 }
 
 export const SectionTitle = ({ children, action }: { children: ReactNode; action?: ReactNode }) => (

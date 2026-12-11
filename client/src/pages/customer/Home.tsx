@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { ChevronRight, MapPin, Sparkles } from 'lucide-react';
 import { useApp, useCategory, useResource, useT, useText3 } from '../../lib/app';
@@ -11,15 +11,25 @@ export default function CustomerHome() {
   const t = useT();
   const text3 = useText3();
   const cat = useCategory();
-  const { me, catalog } = useApp();
+  const { me, catalog, toast } = useApp();
   const nav = useNavigate();
   const [text, setText] = useState('');
+  const box = useRef<HTMLTextAreaElement>(null);
+  // The button always looks ready; with nothing typed it points to the box instead of doing nothing.
+  const go = () => {
+    if (text.trim().length < 3) {
+      box.current?.focus();
+      toast(t('Type or say what needs fixing first', 'Pehle kaam likhein ya mic dabayein', 'پہلے کام لکھیں یا مائیک دبائیں'));
+      return;
+    }
+    nav('/new', { state: { text } });
+  };
   const mine = useResource<JobCard[]>('/jobs/mine', { live: (e) => e.type === 'job:changed' });
   const active = (mine.data ?? []).filter((j) => !['completed', 'cancelled', 'expired'].includes(j.status));
 
   return (
     <div className="pb-8">
-      <div className="rounded-b-[32px] bg-ink px-5 pb-6 pt-5 text-white">
+      <div className="rounded-b-[32px] bg-ink px-5 pb-6 pt-[calc(var(--sat)_+_1.25rem)] text-white">
         <div className="flex items-center justify-between">
           <div>
             <p className="text-sm text-white/60">{t('Assalam o Alaikum', 'Assalam o Alaikum', 'السلام علیکم')}</p>
@@ -32,12 +42,12 @@ export default function CustomerHome() {
           <p className="urdu-adjust text-lg font-extrabold">{t('What needs fixing?', 'Kya kaam karwana hai?', 'کیا کام کروانا ہے؟')}</p>
           <p className="urdu-adjust text-xs text-muted">{t('Type or speak in Urdu, Roman Urdu or English', 'Urdu, Roman Urdu ya English mein likhein ya bolein', 'اردو، رومن اردو یا انگریزی میں لکھیں یا بولیں')}</p>
           <div className="mt-3 flex gap-2">
-            <textarea value={text} onChange={(e) => setText(e.target.value)} rows={2} maxLength={1000}
+            <textarea ref={box} value={text} onChange={(e) => setText(e.target.value)} rows={2} maxLength={1000}
               placeholder={t('e.g. AC is not cooling, maybe gas is low', 'misal: AC thanda nahi kar raha, gas kam lagti hai', 'مثلاً: اے سی ٹھنڈا نہیں کر رہا')}
               className="min-h-12 flex-1 resize-none rounded-2xl border border-line bg-paper px-3 py-2.5 text-sm outline-none focus:border-ink" />
             <VoiceButton onText={(s) => setText((x) => (x ? `${x} ${s}` : s))} />
           </div>
-          <Button className="mt-3 w-full" disabled={text.trim().length < 3} onClick={() => nav('/new', { state: { text } })}>
+          <Button className="mt-3 w-full" onClick={go}>
             <Sparkles className="h-4 w-4" /> {t('Find me a handyman', 'Kaarigar dhoondein', 'کاریگر ڈھونڈیں')}
           </Button>
         </div>
@@ -53,10 +63,10 @@ export default function CustomerHome() {
                   <div className="grid h-12 w-12 place-items-center rounded-2xl bg-paper text-2xl">{cat(j.category)?.icon}</div>
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-extrabold">{text3(j.title)}</p>
-                    <div className="mt-1 flex items-center gap-2">
+                    <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
                       <StatusPill status={j.status} />
                       {j.status === 'open' && j.offerCount > 0 && (
-                        <span className="text-xs font-bold text-money">{j.offerCount} {t('offers', 'offers', 'آفرز')}</span>
+                        <span className="whitespace-nowrap rounded-full bg-money-soft px-2 py-1 text-xs font-bold text-money">{j.offerCount} {j.offerCount === 1 ? t('offer', 'offer', 'آفر') : t('offers', 'offers', 'آفرز')}</span>
                       )}
                     </div>
                   </div>

@@ -39,8 +39,8 @@ export default function Profile() {
 
   return (
     <div className="px-4 pb-10">
-      <div className="flex items-center gap-3 py-6">
-        <Avatar name={me.name} size={60} tone={me.role === 'pro' ? 'dark' : 'brand'} />
+      <div className="flex items-center gap-3 pb-6 pt-[calc(var(--sat)_+_1.5rem)]">
+        <Avatar name={me.name} size={60} />
         <div>
           <p className="text-xl font-extrabold">{me.name}</p>
           <p className="num text-sm text-muted">{me.phone}</p>

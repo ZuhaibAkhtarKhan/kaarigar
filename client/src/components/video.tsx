@@ -242,7 +242,7 @@ function VideoRecorder({ onDone, onClose, onPickInstead }: {
   return (
     <div className="fixed inset-0 z-[2000] flex flex-col bg-black text-white">
       <video ref={preview} muted playsInline autoPlay className={`min-h-0 flex-1 object-cover ${facing === 'user' ? '-scale-x-100' : ''}`} />
-      <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4">
+      <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4 pt-[calc(var(--sat)_+_1rem)]">
         <button type="button" onClick={onClose} className="grid h-11 w-11 place-items-center rounded-full bg-black/50" aria-label={t('Close', 'Band karein', 'بند کریں')}><X className="h-6 w-6" /></button>
         <span className={`num rounded-full px-3 py-1 text-sm font-bold ${recording ? 'bg-danger' : 'bg-black/50'}`}>
           {recording ? '● ' : ''}{clock(secs)} / {clock(MAX_VIDEO_SECONDS)}

@@ -4,7 +4,7 @@ import { ArrowLeft, MapPin } from 'lucide-react';
 import { api } from '../lib/api';
 import { useT } from '../lib/app';
 import type { CustomerProfile as Profile, Review } from '../lib/types';
-import { timeAgo } from '../lib/util';
+import { timeAgo, typedText } from '../lib/util';
 import { Avatar, Card, SectionTitle, Spinner, Stars } from '../components/ui';
 
 /** A customer as handymen see them: rating, what other handymen said, and how many jobs they finished. */
@@ -23,7 +23,7 @@ export default function CustomerProfile() {
 
   return (
     <div className="pb-10">
-      <div className="rounded-b-[36px] bg-ink px-5 pb-8 pt-5 text-white">
+      <div className="rounded-b-[36px] bg-ink px-5 pb-8 pt-[calc(var(--sat)_+_1.25rem)] text-white">
         <button onClick={back} className="flex items-center gap-1 text-sm font-bold text-white/80"><ArrowLeft className="h-4 w-4 rtl:rotate-180" />{t('Back', 'Wapis', 'واپس')}</button>
         <div className="mt-5 flex items-center gap-4">
           <Avatar name={c.name} size={72} />
@@ -56,7 +56,7 @@ export default function CustomerProfile() {
           {reviews.map((r, i) => (
             <Card key={i} className="py-3">
               <div className="flex items-center justify-between text-xs text-muted"><span className="font-bold text-ink">{r.by}</span><span>{'★'.repeat(r.stars)} · {timeAgo(r.at, t)}</span></div>
-              {r.comment && <p dir="auto" className="mt-1 text-start text-sm">{r.comment}</p>}
+              {r.comment && <p dir="auto" className={`mt-1 text-start text-sm ${typedText(r.comment)}`}>{r.comment}</p>}
             </Card>
           ))}
         </div>

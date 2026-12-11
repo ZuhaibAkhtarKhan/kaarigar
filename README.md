@@ -7,6 +7,12 @@
 Built for **AWSome Build Hackathon 1.0 — "Karobar, Redefined"**.
 **Tracks:** 01 Orders & Operations · 02 Customers · 03 Growth.
 
+| Customer describes the job | Offers come in | Handyman's feed, in Urdu |
+|---|---|---|
+| <img src="docs/screenshots/1-home.png" width="250" alt="Customer home screen"> | <img src="docs/screenshots/2-offers.png" width="250" alt="Live offers on a request"> | <img src="docs/screenshots/3-handyman-feed-urdu.png" width="250" alt="Handyman request feed in Urdu"> |
+
+*Screenshots use made-up sample data (people, numbers, reviews). More in [docs/screenshots](docs/screenshots).*
+
 ## Who it is for and the problem
 
 Pakistan has about **10.6 million craft and trades workers, 89% of them informal**. Each one is a one-person *karobar*. They find work through people they know and **lose about 8 days a month looking for it**. Customers struggle to find someone they can trust at a fair price, and existing apps are dispatch companies with fixed rate cards where the handyman has no say in the price. Sources and details are in [docs/RESEARCH.md](docs/RESEARCH.md).

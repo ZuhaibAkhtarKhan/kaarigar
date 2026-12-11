@@ -15,7 +15,7 @@ export default function MyJobs() {
 
   return (
     <div className="px-4 pb-8">
-      <h1 className="urdu-adjust py-5 text-2xl font-extrabold">{me?.role === 'pro' ? t('My work', 'Mera kaam', 'میرا کام') : t('My requests', 'Meri requests', 'میری درخواستیں')}</h1>
+      <h1 className="urdu-adjust pb-5 pt-[calc(var(--sat)_+_1.25rem)] text-2xl font-extrabold">{me?.role === 'pro' ? t('My work', 'Mera kaam', 'میرا کام') : t('My requests', 'Meri requests', 'میری درخواستیں')}</h1>
       {loading && !data && <Spinner />}
       {data && data.length === 0 && (
         <Empty icon="🧰" title={t('Nothing here yet', 'Abhi kuch nahi', 'ابھی کچھ نہیں')}

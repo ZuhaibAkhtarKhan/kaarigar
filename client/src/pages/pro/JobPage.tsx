@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
-import { ArrowLeft, CheckCircle2, MapPin, MessageCircle, Navigation, Phone, PlusCircle } from 'lucide-react';
+import { CheckCircle2, MapPin, MessageCircle, Navigation, Phone, PlusCircle } from 'lucide-react';
 import { post } from '../../lib/api';
 import { useApp, useCategory, useResource, useT, useText3 } from '../../lib/app';
 import type { JobCard, JobDetail } from '../../lib/types';
-import { ding, rs, timingLabel, whatsappLink } from '../../lib/util';
-import { AvatarLink, Button, Card, PriceStepper, SectionTitle, Sheet, Spinner, StarPicker, Stars, StatusPill, VerdictPill } from '../../components/ui';
+import { ding, rs, timingLabel, typedText, whatsappLink } from '../../lib/util';
+import { AvatarLink, Button, Card, JobHeader, PriceStepper, SectionTitle, Sheet, Spinner, StarPicker, Stars, VerdictPill } from '../../components/ui';
 import { Chat, JobMap, PhotoPicker, Progress, SpeakButton, Timeline, directionsLink } from '../../components/job';
 import { JobVideo } from '../../components/video';
 import { CounterSheet } from './Feed';
@@ -54,14 +54,7 @@ export default function ProJobPage() {
 
   return (
     <div className="pb-10">
-      <div className="sticky top-0 z-10 flex items-center gap-3 bg-paper/95 px-4 py-3 backdrop-blur">
-        <button onClick={() => nav('/pro')} className="grid h-10 w-10 place-items-center rounded-2xl bg-card" aria-label="Back"><ArrowLeft className="h-5 w-5 rtl:rotate-180" /></button>
-        <div className="min-w-0 flex-1">
-          <p className="truncate font-extrabold">{c?.icon} {text3(job.title)}</p>
-          <p className="truncate text-xs text-muted">{job.area} · {timingLabel(job.timing, t)}</p>
-        </div>
-        <StatusPill status={job.status} />
-      </div>
+      <JobHeader title={<>{c?.icon} {text3(job.title)}</>} sub={`${job.area} · ${timingLabel(job.timing, t)}`} onBack={() => nav('/pro')} />
 
       <div className="space-y-4 px-4">
         {/* ---------- Not hired (yet): job details and offer ---------- */}
@@ -76,7 +69,7 @@ export default function ProJobPage() {
                 </div>
                 <SpeakButton text={`${text3(job.title)}. ${job.description}. ${job.offerPrice} ${t('rupees', 'rupay', 'روپے')}`} />
               </div>
-              {job.description && <p dir="auto" className="mt-3 text-start text-sm">{job.description}</p>}
+              {job.description && <p dir="auto" className={`mt-3 text-start text-sm ${typedText(job.description)}`}>{job.description}</p>}
               {job.photoUrl && <img src={job.photoUrl} alt="" className="mt-3 h-44 w-full rounded-2xl object-cover" />}
               {job.videoUrl && <div className="mt-3"><JobVideo src={job.videoUrl} poster={job.videoPosterUrl} /></div>}
               <p className="mt-3 text-xs text-muted"><Link to={`/customers/${job.customer.id}`} className="font-bold text-ink underline decoration-dotted underline-offset-2">{job.customer.name}</Link> · <Stars value={job.customer.rating} size={11} /> · {job.distanceKm != null && <span className="num">{job.distanceKm} km</span>}</p>
@@ -163,7 +156,7 @@ export default function ProJobPage() {
             <JobMap lat={job.lat} lng={job.lng} me={meLoc} />
             {(job.description || job.photoUrl || job.videoUrl) && (
               <Card className="space-y-3">
-                {job.description && <p dir="auto" className="text-start text-sm">{job.description}</p>}
+                {job.description && <p dir="auto" className={`text-start text-sm ${typedText(job.description)}`}>{job.description}</p>}
                 {job.photoUrl && <img src={job.photoUrl} alt="" className="h-40 w-full rounded-2xl object-cover" />}
                 {job.videoUrl && <JobVideo src={job.videoUrl} poster={job.videoPosterUrl} />}
               </Card>
