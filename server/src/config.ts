@@ -71,7 +71,7 @@ export const config = {
     apiBase: env.GEMINI_API_BASE || 'https://generativelanguage.googleapis.com/v1beta',
   },
   aws: {
-    region: env.AWS_REGION ?? env.AWS_DEFAULT_REGION ?? 'ap-south-1',
+    region: env.AWS_REGION ?? env.AWS_DEFAULT_REGION ?? 'ap-southeast-2',
     /** Amazon S3 bucket for job photos and CNIC images. Empty = local disk (development). */
     s3Bucket: env.S3_BUCKET ?? '',
   },

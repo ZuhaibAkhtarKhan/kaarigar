@@ -2,13 +2,14 @@
 
 The whole app is one container on one EC2 instance. AWS provides the server and the photo and video storage, both within the free tier; Firebase sends the SMS codes.
 
-Region: `ap-south-1` (Mumbai), the closest to Pakistan.
+Region: `ap-southeast-2` (Sydney), the region this AWS account uses. Pick it in the region menu at the top right of the AWS console before creating anything; the bucket and the server must be in the same region.
 
 ## 1. S3 bucket for photos and videos
 
-1. S3 → Create bucket, e.g. `kaarigar-images-<something-unique>`, region `ap-south-1`.
+1. S3 → **Create bucket**, check it says Asia Pacific (Sydney) ap-southeast-2. Type **General purpose**, namespace **Global**, a name such as `kaarigar-images-<something-unique>` (lowercase letters, digits and hyphens).
 2. Keep **Block all public access** on. Job photos and videos are served through 1-hour signed links, and CNIC images only through the reviewer API.
-3. Optional but recommended: a lifecycle rule that deletes `cnic/` objects of rejected applications after 90 days.
+3. Leave the rest as it is: ACLs disabled, versioning off, default encryption **SSE-S3** (not KMS, which the policy in step 2 doesn't allow). No folders are needed: the app creates `jobs/` and `cnic/` itself.
+4. Optional, for privacy: Management → lifecycle rule for the prefix `cnic/` that expires objects after 90 days. Reviews happen long before that; the decisions stay in the app's database and only the ID photos go.
 
 ## 2. IAM role for the instance
 
@@ -29,7 +30,7 @@ Create a role for EC2 with this inline policy (replace the bucket name):
 
 ## 3. Launch the instance
 
-EC2 → **Launch instance**, in `ap-south-1`:
+EC2 → **Launch instance**, in `ap-southeast-2`:
 
 - AMI: **Amazon Linux 2023**. Instance type: one the console marks **Free tier eligible** (`t3.micro` or `t2.micro`).
 - Key pair: create one if you will use your own SSH client; the browser terminal below doesn't need it.
@@ -75,7 +76,7 @@ sudo docker run -d --name caddy --restart unless-stopped --network web -p 80:80 
 Create `/home/ec2-user/kaarigar.env` (not inside the repo), e.g. with `nano ~/kaarigar.env`, and fill in your values:
 
 ```
-AWS_REGION=ap-south-1
+AWS_REGION=ap-southeast-2
 S3_BUCKET=YOUR_BUCKET_NAME
 FIREBASE_API_KEY=YOUR_FIREBASE_WEB_API_KEY
 FIREBASE_AUTH_DOMAIN=your-project.firebaseapp.com
