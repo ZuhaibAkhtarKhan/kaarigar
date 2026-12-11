@@ -15,3 +15,14 @@ iPhone-size app screens (1179 × 2556 px), ready to drop into a phone mockup. Al
 | `9-sign-in.png` | Sign-in screen |
 
 In a phone mockup only the top half to two-thirds of a screen usually shows, so each screen keeps its key content near the top.
+
+## Four phones in a row: `our-solution/`
+
+One request followed from left to right (same sample data, same Rs 1,500 pipe leak):
+
+| File | Screen |
+|---|---|
+| `our-solution/1-post-request.png` | The customer describes the leak (typing or the mic); the app picks Plumber → Pipe leak, and she sends it at her own price |
+| `our-solution/2-handyman-feed.png` | A nearby handyman sees it at the top of his feed: accept at her price or send his own |
+| `our-solution/3-offers.png` | Her offers: one at her price, two counter-offers, each with rating, distance and arrival time |
+| `our-solution/4-earnings.png` | The handyman's earnings book: this week, today, win rate and his digital visiting card |
